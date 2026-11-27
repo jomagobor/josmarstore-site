@@ -13,6 +13,7 @@
 .topbar strong { color: var(--color-gold); }
 .topbar .live { display: inline-flex; align-items: center; gap: var(--space-xs); color: var(--color-success); font-weight: 600; letter-spacing: 0.03em; }
 .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-success); animation: live 1.6s ease-in-out infinite; box-shadow: 0 0 0 0 var(--color-live-ring); }
+.atualizado { color: var(--color-muted); font-size: var(--text-xs); margin-left: var(--space-md); white-space: nowrap; }
 @keyframes live { 0%,100% { box-shadow: 0 0 0 0 var(--color-live-ring) ; } 50% { box-shadow: 0 0 0 4px oklch(66% 0.17 150 / 0); } }
 
 /* ---------- Nav ---------- */
