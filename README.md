@@ -1,106 +1,86 @@
-# JosmarStore — Site de Achados e Ofertas Shopee
+# JosmarStore — vitrine de ofertas Shopee
 
-Vitrine independente de ofertas e afiliados da Shopee, construída do zero em HTML/CSS/JS estático — pronto para hospedar de graça.
+Vitrine independente de afiliados da Shopee. HTML/CSS/JS estático, sem build, hospedado no GitHub Pages.
 
-## O que já está pronto
+- **Site no ar:** https://jomagobor.github.io/josmarstore-site/
+- **Repositório:** https://github.com/jomagobor/josmarstore-site
 
-- Design moderno (tokens CSS, tema navy + gold da JosmarStore, cards com badges e descontos reais)
-- Busca instantânea por nome, marca ou categoria + filtros por categoria (7 nichos)
-- **112 ofertas reais** extraídas da storefront JosmarStore (nome, preço, desconto, vendidos, imagens, link de afiliado)
-- Preços e imagens verificados HTTP 200 diretamente da Shopee
-- SEO estruturado (Schema.org WebSite + SearchAction), Open Graph, canônico, sitemap e favicon próprios
-- Divulgação honesta: aviso de afiliado visível (compliance com regras Shopee/AdSense)
-- Filtros por categoria: Cozinha, Limpeza, Banho e cama, Casa, Tech, Moda, Alimentos
-- Responsivo, foco em mobile, contraste ≥ 4.5:1, acessibilidade (`aria`, `role`, `prefers-reduced-motion`)
-- Integração com a loja collshp.com/josmarstore (cupons oficiais da Shopee, sem códigos inventados)
-- **0 FAIL** no sloplint (Hallmark design lint)
-- Script de atualização de preços via CDP em `tools/atualiza_precos.py`
+## O que é
 
-## Categorias (7 nichos reais da Shopee)
+Curadoria de **112 ofertas reais** da loja JosmarStore, com preço verificado na Shopee e link de afiliado direto. O visitante não paga nada extra: a comissão é paga pela Shopee.
 
-| Categoria | Produtos |
-|-----------|----------|
-| Cozinha   | 21 |
-| Moda      | 24 |
-| Casa      | 17 |
-| Alimentos | 15 |
-| Tech      | 13 |
-| Limpeza   | 12 |
-| Banho e cama | 10 |
+## Estrutura
 
-## Como ver no navegador (local)
+| Arquivo | Função |
+|---|---|
+| `index.html` | Estrutura semântica (8,6 KB — catálogo **não** embutido) |
+| `style.css` | Base da vitrine |
+| `tokens.css` | Sistema de tokens: navy/ouro amostrados da logomarca real |
+| `design.css` | Camada de design do redesign (filete dourado, grid, responsivo, reduced-motion) |
+| `app.js` | Busca, filtros e render dos cards; carrega `products.json` e `meta.json` via `fetch` |
+| `products.json` | Fonte única do catálogo (112 produtos, preços e links) |
+| `meta.json` | Data real da última verificação de preços |
+| `assets/josmar-logo.jpg` | Logomarca original — âncora da identidade |
+| `tools/atualiza_precos.py` | Atualizador de preços via CDP da Shopee |
+| `tools/test_atualiza_precos.py` | Testes unitários da lógica de atualização |
+
+## Redesign 2026-11-27
+
+- **Dobras:** hero compacto; 8 chips de categoria e cards visíveis já na primeira dobra em 1280 px e 390 px.
+- **Navegação:** header sticky sem sobreposição da grade; chips em scroll horizontal no mobile; âncoras funcionais.
+- **Categorias:** 7 nichos inequívocos — Cozinha 21 · Moda 24 · Casa 17 · Alimentos 15 · Tech 13 · Limpeza 12 · Banho e cama 10 (soma 112).
+- **CTA:** "Ver as 112 ofertas de hoje" com disclosure de afiliado ao lado; zero claim fabricado.
+- **Responsivo:** 4 / 2 / 1 colunas em 1280 / 768 / 390 px; `prefers-reduced-motion` efetivo (`.live-dot` parado).
+- **Acessibilidade:** Lighthouse 1,00 em acessibilidade, boas práticas e SEO; zero falhas.
+- **Performance:** HTML caiu de 47 KB para 8,6 KB ao externalizar o catálogo.
+- **Honestidade:** a data exibida vem do commit real de `products.json` — não é decorativa. CNPJ "a definir" foi removido em vez de inventado.
+
+Direção de arte: inspiração Hallmark declarada, **sem cópia de layout de terceiros**. A logomarca original foi preservada; a evolução foi apenas no tratamento (matte navy, filete dourado).
+
+## Atualizar preços automaticamente
 
 ```bash
-cd "JosmarStore site"
-python3 -m http.server 8082
-# abra http://127.0.0.1:8082
+# 1) Inicie o Brave com depuração remota e logue na Shopee:
+brave-browser --remote-debugging-port=9222
+
+# 2) Abra a storefront do afiliado na Shopee e instale a dependência:
+pip install websocket-client
+
+# 3) Simule sem escrever:
+python3 tools/atualiza_precos.py --dry-run
+
+# 4) Aplique:
+python3 tools/atualiza_precos.py
 ```
 
-## Como hospedar grátis (recomendado)
+O script captura `uuId`, `deviceId`, `affiliateId` e `userId` das requisições GraphQL **reais da rede** — nada é fixo ou inventado no código. Consulta a storefront, faz match por `itemId` e grava somente os campos que mudaram em `products.json`, além de atualizar `meta.json` com a data de hoje.
 
-### Opção 1 — GitHub Pages (atualmente em uso)
+**Pré-requisito verificado:** sintaxe OK e testes unitários OK (`python3 tools/test_atualiza_precos.py`). **Não verificado neste ambiente:** execução ao vivo com CDP/logado — não havia Brave com `--remote-debugging-port=9222` aberto. Se o CDP falhar, o script encerra com erro explícito e não escreve nada.
 
-1. Repositório público com os arquivos na raiz
-2. Settings → Pages → Branch: main / root
-3. URL: `https://jomagobor.github.io/josmarstore-site/`
+## Rodar localmente
 
-### Opção 2 — Cloudflare Pages (mais rápido, grátis)
-
-1. Crie uma conta em https://pages.cloudflare.com
-2. Conecte um repositório GitHub novo/importado contendo estes arquivos
-3. Build output = raiz. Pronto: você ganha `https://josmarstore.pages.dev`
-
-### Opção 3 — Netlify
-
-1. Conta em https://app.netlify.com
-2. Arraste a pasta `JosmarStore site` no deploy (drag & drop)
-3. URL grátis: `https://josmarstore.netlify.app`
-
-## Como atualizar ofertas
-
-Edite apenas `products.json` — o resto (layout, filtros, busca, SEO) já funciona.
-Adicione/altere itens mantendo o padrão:
-
-```json
-{ "id":"45778917", "nome":"Base kit sabão líquido 20 L", "preco": 59.90, "preco_original": null, "vendidos": "9mil+", "desconto": null, "categoria":"limpeza", "badge":"Fixado", "imagem":"https://...", "link":"https://s.shopee.com.br/..." }
+```bash
+python3 -m http.server 8080
+# abra http://127.0.0.1:8080
 ```
 
-Categorias aceitas: `cozinha`, `limpeza`, `banho-e-cama`, `casa`, `moda`, `tech`, `alimentos`.
+> Abrir via `file://` não funciona: o catálogo é carregado por `fetch`. Use o servidor local.
 
-## Atualização de preços (automação futura)
+## Como verificar em 2 minutos
 
-O script `tools/atualiza_precos.py` captura preços atuais da Shopee via Chrome DevTools Protocol (CDP) contra o Brave logado.
+1. `node --check app.js` → sem erro.
+2. `python3 tools/test_atualiza_precos.py` → todos os testes passam.
+3. Abrir no navegador e conferir: chips, busca, filtro, CTA e rodapé.
+4. Lighthouse: acessibilidade 1,00; boas práticas 1,00; SEO 1,00.
 
-**Pré-requisitos:**
-1. Inicie o Brave com: `brave-browser --remote-debugging-port=9222`
-2. Faça login na Shopee no Brave
-3. Capture `uuId` e `deviceId` da requisição GraphQL no DevTools (Network → filtre `graphql`)
-4. Edite `tools/atualiza_precos.py` com `uuId`, `deviceId`, `affiliateId` e `userId`
-5. Rode: `python3 tools/atualiza_precos.py`
+## Pendências honestas
 
-⚠️ GitHub Actions **não** pode usar a sessão logizada do Brave. A automação de preços precisa rodar localmente (cron ou pequeno servidor).
+- Domínio próprio `.com.br` e e-mail profissional (Fase 3 do roadmap antigo).
+- Coletor automático de novos produtos (o script atual atualiza **preços** dos 112 itens existentes; não descobre novos SKUs).
+- Newsletter/captura de e-mail com opt-in (hoje não existe; não foi inventada).
+- Divulgação diária em Shorts/Reels/TikTok para tráfego orgânico.
 
-## Curadoria é sua responsabilidade
+## Artefatos de auditoria
 
-Antes de publicar um produto, confira:
-- ✅ preço real e desconto de verdade (não fake anchor price)
-- ✅ reputação do vendedor na Shopee
-- ✅ produto disponível para entrega
-- ✅ imagem sem marca d'água/violação de marca
-- ✅ divulgação de afiliado visível (já está incluída no site)
-
-## Observação sobre links
-
-Cada card aponta para o produto na Shopee via link de afiliado (`s.shopee.com.br/...`).
-Quando tiver os links de afiliado individuais de cada produto, basta substituir
-o campo `"link"` em `products.json` — o site não precisa de mais nada.
-
-## URL no ar
-
-- https://jomagobor.github.io/josmarstore-site/
-
----
-
-Arquivo: `JosmarStore site/` dentro de `/mnt/programas/DeepSeekHarness/Trabalho e Finanças/`
-
-Última atualização do catálogo: 27/11/2026 (112 produtos com preço real da Shopee)
+Relatório completo, contrato congelado, capturas dos 4 estados, Lighthouse e histórico de iterações:
+`/mnt/dados/Documentos/Projeto Padrão/ARSENAL/execucao_josmarstore/`

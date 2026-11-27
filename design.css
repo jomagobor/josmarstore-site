@@ -1,0 +1,141 @@
+/* T1 — camada de redesign aplicada sobre o index.html existente.
+   Importa os tokens propostos e corrige as 7 variáveis ausentes no baseline.
+   Nenhum conteúdo novo é inserido: apenas estrutura, ritmo e gesto visual. */
+@import url("./tokens.css");
+
+:root { --signature-gold: var(--brand-gold); }
+
+html { scroll-behavior: smooth; }
+
+.topbar {
+  background: var(--brand-navy-deep);
+  border-bottom: 1px solid var(--color-gold-edge);
+}
+.topbar strong { color: var(--brand-gold); }
+
+.nav {
+  background: color-mix(in oklab, var(--brand-navy-deep) 88%, transparent);
+  z-index: var(--z-sticky-nav);
+  border-bottom: 1px solid var(--color-gold-edge);
+}
+.wordmark img {
+  width: 44px; height: 44px;
+  object-fit: contain;                 /* antes: cover cortava o monograma */
+  background: var(--brand-navy);
+  border: 1px solid var(--brand-gold);
+  border-radius: 10px;
+  padding: 2px;
+}
+.wordmark .logo-name { color: var(--color-ivory); }
+.wordmark .logo-tag { color: var(--brand-gold); }
+
+.hero {
+  background:
+    radial-gradient(1100px 380px at 8% -20%, color-mix(in oklab, var(--brand-navy) 60%, transparent), transparent 70%),
+    var(--color-paper);
+  border-bottom: 1px solid var(--color-gold-edge);
+}
+.hero-grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: var(--space-xl); }
+.hero h1 { color: var(--color-ivory); font-size: clamp(2.15rem, 3.6vw + .6rem, 3.6rem); }
+.hero h1 .accent { color: var(--brand-gold); }
+.hero p.lead { color: var(--color-ink-2); max-width: 54ch; }
+.hero-trust { gap: var(--space-sm); }
+.hero-trust-chip::before { color: var(--brand-gold); }
+
+/* Gesto de assinatura: filete em L, uma única linguagem em toda a página */
+.hero-card { position: relative; border-color: var(--color-gold-edge); }
+.hero-card::before {
+  content: ""; position: absolute; inset: 6px; z-index: 2; pointer-events: none;
+  border: 1px solid color-mix(in oklab, var(--brand-gold) 55%, transparent);
+}
+.hero-card::after {
+  content: ""; position: absolute; top: 14px; right: 14px; z-index: 3; pointer-events: none;
+  width: 34px; height: 34px;
+  border-top: 2px solid var(--brand-gold);
+  border-right: 2px solid var(--brand-gold);
+}
+.hero-card-img { background: var(--brand-silver); }
+
+.section-head h2 { position: relative; padding-bottom: var(--space-sm); }
+.section-head h2::after {
+  content: ""; position: absolute; left: 0; bottom: 0;
+  width: 28px; height: 2px; background: var(--brand-gold);
+}
+.btn-link-text { color: var(--brand-gold); }
+
+.grid { gap: var(--gap-columns); }
+.card { border-radius: 12px; }
+.card:hover { border-color: var(--brand-gold); }
+.card-price { color: var(--color-shopee); }
+.sold-bar { background: var(--color-paper-3); }
+
+.coupons { border-block: 1px solid var(--color-gold-edge); }
+.coupon strong { color: var(--brand-gold); }
+
+.howto { border-block: 1px solid var(--color-gold-edge); }
+.step-num { background: var(--brand-gold); color: var(--color-gold-ink); }
+
+.footer { border-top: 1px solid var(--color-gold-edge); }
+.footer-word { color: var(--brand-gold); }
+
+@media (max-width: 64rem) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 48rem) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav-inner { flex-wrap: wrap; }
+}
+@media (max-width: 30rem) {
+  .grid { grid-template-columns: 1fr; }
+  .hero-card::after { width: 24px; height: 24px; top: 10px; right: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---- Patch ciclo 1: responsividade e motion (evidência log.json 390px) ---- */
+@media (max-width: 30rem) {
+  .nav-inner { padding-block: 8px; gap: 10px; flex-wrap: nowrap; }
+  .nav-search { display: none; }
+  .nav-cta { margin-left: auto; padding: 10px 16px; min-height: 44px; }
+  .wordmark .logo-text { line-height: 1.15; }
+  .cats-inner { overflow-x: auto; flex-wrap: nowrap; scroll-snap-type: x proximity; padding-block: 8px; }
+  .chip { flex: 0 0 auto; scroll-snap-align: start; }
+  .hero { padding-block: 32px 40px; }
+  .hero h1 { font-size: clamp(2rem, 9vw, 2.6rem); }
+  .hero p.lead { font-size: .95rem; }
+  .hero-card { max-width: 320px; margin-inline: auto; }
+  .hero-card-img img { max-height: 220px; object-fit: contain; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot { animation: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---- Patch ciclo 2: mobile-first, produto acima da dobra (medição 390px) ---- */
+@media (max-width: 30rem) {
+  .topbar-inner { flex-wrap: nowrap; gap: 8px; padding-block: 7px; font-size: 11px; }
+  .topbar-inner > span:first-child { display: none; }
+  .topbar-inner .atualizado { margin-left: auto; white-space: nowrap; }
+  .nav-inner { padding-block: 6px; min-height: 48px; }
+  .wordmark img { width: 36px; height: 36px; }
+  .nav-cta { padding: 8px 14px; }
+  .cats-inner { padding-block: 5px; }
+  .chip { padding: 7px 11px; font-size: 12px; }
+  .hero { padding-block: 26px 34px; }
+  .hero-visual { display: none; }
+  .hero h1 { font-size: clamp(1.95rem, 8vw, 2.4rem); }
+  .hero p.lead { margin-top: 12px; font-size: .92rem; }
+  .hero-ctas { flex-direction: column; align-items: stretch; gap: 10px; }
+  .hero-ctas a { text-align: center; }
+  .hero-trust { flex-wrap: nowrap; overflow-x: auto; gap: 8px; }
+  .hero-disclosure { margin-top: 12px; font-size: 12px; }
+}

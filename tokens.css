@@ -1,46 +1,90 @@
+/* JosmarStore — sistema de tokens proposto (T1)
+   Âncora: amostragem real de assets/josmar-logo.jpg (800x800) via canvas:
+   navy #102b41 | ouro #a99260 | wordmark #2f3336 | prateado #e6e6e8.
+   Correção incluída: 7 variáveis que style.css consome e tokens.css antigo não definia. */
+
 :root {
   color-scheme: dark;
-  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
-  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
-  --text-display-s: clamp(2.2rem, 4vw + 0.5rem, 3.8rem); --text-display: clamp(2.65rem, 5.5vw + 1rem, 5.5rem);
-  --text-section: clamp(1.75rem, 2.5vw + 1rem, 3rem); --text-title: clamp(1.15rem, 0.75vw + 0.85rem, 1.5rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
 
-  /* ALL colors must live inside CSS variables below — no raw hex/oklch in rules */
-  --color-paper: oklch(13.5% 0.012 244);
-  --color-paper-2: oklch(17% 0.021 242);
+  /* --- identidade da logo (amostrada, não inventada) --- */
+  --brand-navy: #102b41;
+  --brand-navy-deep: #0b1b2b;
+  --brand-gold-source: #a99260;
+  --brand-ink-source: #2f3336;
+  --brand-silver: #e6e6e8;
+  /* ouro elevado em luminosidade para AA sobre navy escuro; derivado de #a99260 */
+  --brand-gold: #c2a66b;
+  --brand-gold-soft: #8f7a4d;
+
+  /* --- superfícies e texto --- */
+  --color-paper: oklch(14% 0.018 245);
+  --color-paper-2: oklch(19% 0.022 244);
   --color-paper-3: oklch(27% 0.023 240);
   --color-paper-4: oklch(33% 0.022 238);
   --color-ink: oklch(96% 0.008 250);
   --color-ink-2: oklch(88% 0.01 246);
-  --color-muted: oklch(64% 0.012 248);
-  --color-rule: oklch(28% 0.018 242);
-  --color-rule-2: oklch(35% 0.018 240);
-  --color-gold: oklch(83% 0.125 85);
-  --color-gold-2: oklch(72% 0.115 82);
-  --color-gold-hover: oklch(88% 0.12 83);
+  --color-muted: oklch(68% 0.012 248);
+  --color-rule: oklch(30% 0.018 242);
+  --color-rule-2: oklch(38% 0.02 240);
+
+  /* --- preenchedores das variáveis ausentes no baseline --- */
+  --color-board-2: var(--color-paper-2);
+  --color-ivory: #f4f6f8;
+  --z-sticky-nav: 50;
+  --section-gap: clamp(48px, 6vw, 88px);
+  --gap-columns: clamp(12px, 1.4vw, 20px);
+  --container: 1360px;
+  --gutter: clamp(16px, 3vw, 40px);
+
+  /* --- acentos funcionais (já presentes no projeto) --- */
+  --color-gold: var(--brand-gold);
+  --color-gold-2: var(--brand-gold-soft);
+  --color-gold-hover: #d8bd84;
+  --color-gold-ink: #0b1b2b; /* 4,72:1 sobre --color-shopee #f34600 (axe 4.36 antes) */
+  --color-gold-edge: rgb(194 166 107 / 0.42);
   --color-shopee: oklch(64% 0.22 38);
   --color-shopee-hover: oklch(58% 0.24 36);
   --color-shopee-soft: oklch(28% 0.08 36);
+  --color-shopee-shadow: oklch(64% 0.22 38 / 0.35);
   --color-success: oklch(72% 0.15 150);
-  --color-success-bg: oklch(26% 0.04 150);
   --color-red: oklch(58% 0.22 28);
   --color-discount: oklch(28% 0.06 75);
-  --color-white: oklch(100% 0 0);
+  --color-white: #fff;
   --color-live-ring: oklch(66% 0.17 150 / 0.55);
   --color-hero-badge-bg: oklch(20% 0.05 244);
   --color-card-img-bg: oklch(22% 0.02 240);
-  --color-gold-ink: oklch(24% 0.055 85);
-  --color-gold-edge: oklch(83% 0.125 85 / 0.35);
-  --color-shopee-shadow: oklch(64% 0.22 38 / 0.35);
-  --radius-card: 14px; --radius-input: 12px; --radius-pill: 999px; --radius-chip: 999px; --radius-stock: 10px; --rule-hair: 1px;
-  --shadow-card: 0 12px 40px oklch(0% 0 0 / 0.55);
-  --shadow-gold: 0 0 0 1px oklch(83% 0.125 85 / 0.35), 0 10px 30px oklch(0% 0 0 / 0.6);
-  --glow-shopee: 0 0 0 1px oklch(64% 0.22 38 / .5), 0 10px 32px oklch(64% 0.22 38 / .25);
 
+  /* --- tipografia --- */
   --font-display: "Fraunces", Georgia, serif;
   --font-body: "General Sans", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: "Geist Mono", ui-monospace, monospace;
-  --tracking-display: -0.03em; --display-weight: 560;
+  --tracking-display: -0.03em;
+  --display-weight: 560;
+
+  /* --- espaçamento (escala existente, preservada) --- */
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px;
+  --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
+  --space-3xl: 96px; --space-4xl: 144px;
+
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem;
+  --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-section: clamp(1.75rem, 2.5vw + 1rem, 3rem);
+  --text-title: clamp(1.15rem, 0.75vw + 0.85rem, 1.5rem);
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+
+  /* --- raio / sombra / movimento --- */
+  --radius-card: 14px;
+  --radius-input: 12px;
+  --radius-pill: 999px;
+  --radius-chip: 999px;
+  --rule-hair: 1px;
+  --shadow-card: 0 12px 40px oklch(0% 0 0 / 0.55);
+  --shadow-gold: 0 0 0 1px var(--color-gold-edge), 0 10px 30px oklch(0% 0 0 / 0.6);
+  --glow-shopee: 0 0 0 1px oklch(64% 0.22 38 / .5), 0 10px 32px oklch(64% 0.22 38 / .25);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
 }

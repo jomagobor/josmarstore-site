@@ -24,19 +24,40 @@ function flatten(arr) {
   return out;
 }
 
-function loadData() {
-  const raw = window.__PRODUCTOS;
-  if (Array.isArray(raw) && raw.length) {
-    produtos = flatten(raw);
-  } else {
-    produtos = [];
+async function loadData() {
+  // Fonte única: products.json. Fallback só para compatibilidade com abas antigas.
+  try {
+    const resp = await fetch('products.json', { cache: 'no-cache' });
+    if (!resp.ok) throw new Error('products.json HTTP ' + resp.status);
+    produtos = flatten(await resp.json());
+  } catch (err) {
+    produtos = Array.isArray(window.__PRODUCTOS) ? flatten(window.__PRODUCTOS) : [];
+    console.warn('Fallback de catálogo:', err.message);
+  }
+  render();
+  renderCats();
+}
+
+async function loadMeta() {
+  const el = document.getElementById('atualizado');
+  if (!el) return;
+  try {
+    const r = await fetch('meta.json', { cache: 'no-cache' });
+    if (!r.ok) throw new Error('meta.json HTTP ' + r.status);
+    const m = await r.json();
+    const d = new Date(m.atualizado_em + 'T12:00:00');
+    el.textContent = 'Preços verificados em ' +
+      d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    el.dateTime = m.atualizado_em;
+  } catch (_) {
+    el.textContent = 'Preços verificados na Shopee';
   }
 }
 
 const escapeHTML = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const escapeAttr = (s) => escapeHTML(s).replace(/"/g, '&quot;');
 
-function renderCard(p) {
+function renderCard(p, i = 0) {
   const price = p.preco != null ? p.preco : null;
   const dis = (p.desconto && String(p.desconto) !== '0') ? p.desconto : null;
   const discBlock = dis ? `<span class="card-badge">-${dis}%</span>` : '';
@@ -46,7 +67,7 @@ function renderCard(p) {
   const sold = p.vendidos ? `<span class="sold-bar"><strong>${escapeHTML(p.vendidos.replace('Vendido(s)','vend.'))}</strong></span>` : '';
   return `
     <a class="card fadeup" href="${escapeAttr(p.link)}" rel="noopener sponsored nofollow" target="_blank" aria-label="${escapeAttr(p.nome)} — abrir na Shopee">
-      <div class="card-img">${discBlock}<img src="${escapeAttr(p.imagem)}" alt="${escapeAttr(p.nome)}" loading="lazy" onerror="this.onerror=null;this.src='placeholder.svg'" /></div>
+      <div class="card-img">${discBlock}<img src="${escapeAttr(p.imagem)}" alt="${escapeAttr(p.nome)}" ${i === 0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} onerror="this.onerror=null;this.src='placeholder.svg'" /></div>
       <div class="card-body">
         <h3 class="card-title">${escapeHTML(p.nome)}</h3>
         <div class="card-meta">${sold}<span>Shopee</span></div>
@@ -92,7 +113,7 @@ function renderCats() {
   const catDefs = CATEGORIAS.filter(c => c.id === 'all' || counts[c.id] > 0);
   if (els.catsBar) {
     els.catsBar.innerHTML = catDefs.map(c =>
-      `<button class="chip ${c.id === currentCat ? 'active' : ''}" role="tab" aria-selected="${c.id === currentCat ? 'true' : 'false'}" data-cat="${c.id}" type="button">${c.label}<span class="chip-count" style="opacity:.7;font-weight:500;margin-left:4px">${counts[c.id]}</span></button>`
+      `<button class="chip ${c.id === currentCat ? 'active' : ''}" role="tab" aria-selected="${c.id === currentCat ? 'true' : 'false'}" data-cat="${c.id}" type="button">${c.label}<span class="chip-count" style="font-weight:500;margin-left:4px">${counts[c.id]}</span></button>`
     ).join('');
     els.catsBar.querySelectorAll('.chip').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -145,6 +166,5 @@ document.querySelectorAll('.copy-btn').forEach(btn => {
   });
 });
 
+loadMeta();
 loadData();
-render();
-renderCats();

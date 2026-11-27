@@ -1,0 +1,6 @@
+{
+  "atualizado_em": "2026-11-18",
+  "fonte": "data do último commit que alterou products.json (git log -1 --format=%cs -- products.json)",
+  "total_produtos": 112,
+  "nota": "Data de verificação real do catálogo. Não é gerada por visualização da página."
+}
