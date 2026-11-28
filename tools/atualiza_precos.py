@@ -33,6 +33,14 @@ URL = "https://collshp.com/api/v3/gql/graphql?q=StorefrontProductListQuery"
 QUERY = """query StorefrontProductListQuery($urlSuffix:String,$page:LinktreelandingpagePaginationInput,$affiliateMeta:AffiliateMetaInput,$uuId:String,$deviceId:String,$cid:String,$language:String,$sortType:SortType){storefrontProductList(urlSuffix:$urlSuffix,page:$page,affiliateMeta:$affiliateMeta,uuId:$uuId,deviceId:$deviceId,cid:$cid,language:$language,sortType:$sortType){itemList{linkId link itemCard} pagination{hasMore totalCount}}}"""
 
 
+def imagem_absoluta(v):
+    if not v:
+        return ""
+    s = str(v).split("/")[-1]
+    if not s.lower().endswith((".avif", ".jpg", ".jpeg", ".png", ".webp")):
+        s += ".avif"
+    return "https://down-br.img.susercontent.com/" + s
+
 def money(v):
     try:
         return round(int(v) / 100000, 2)
@@ -79,7 +87,7 @@ def buscar_todos():
             esgotado = (asset.get("itemCardMask") or {}).get("maskText") == "Esgotado" or card_obj.get("isSoldOut") is True
             mapa[str(x["linkId"])] = {
                 "nome": (asset.get("name") or x.get("linkName") or "").strip(),
-                "imagem": asset.get("image") or x.get("image") or "",
+                "imagem": imagem_absoluta(x.get("image") or asset.get("image")),
                 "esgotado": esgotado,
                 "preco": preco,
                 "preco_original": money(ip.get("originalPrice")) if desconto else None,

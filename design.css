@@ -147,3 +147,45 @@ html { scroll-behavior: smooth; }
   border: 1px solid #a8443a;
 }
 .card[data-esgotado="true"] .card-price { opacity: .75; }
+
+/* ---- Dobras por categoria (6 destaques + setas) ---- */
+.shelf { border-top: 1px solid var(--color-gold-edge); }
+.shelf:nth-of-type(even) { background: color-mix(in oklab, var(--color-paper-2) 45%, transparent); }
+.shelf-head { align-items: end; gap: 16px; }
+.shelf-head h2 { margin-bottom: 6px; }
+.shelf-head p { margin: 0; }
+.shelf-link {
+  background: none; border: 0; cursor: pointer; font: inherit;
+  color: var(--brand-gold); padding: 8px 0; white-space: nowrap;
+}
+.shelf-link:hover, .shelf-link:focus-visible { color: var(--color-gold-hover); text-decoration: underline; }
+.shelf-row { display: flex; align-items: stretch; gap: 10px; }
+.shelf-arrow {
+  flex: 0 0 44px; width: 44px; min-height: 44px;
+  background: color-mix(in oklab, var(--brand-navy) 70%, transparent);
+  color: var(--brand-gold); border: 1px solid var(--color-gold-edge);
+  border-radius: 10px; font-size: 26px; line-height: 1; cursor: pointer;
+  align-self: center;
+}
+.shelf-arrow:hover, .shelf-arrow:focus-visible {
+  background: var(--brand-gold); color: var(--color-gold-ink);
+}
+.shelf-track {
+  display: flex; gap: var(--gap-columns, 16px);
+  overflow-x: auto; overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  scrollbar-width: thin; padding: 4px 2px 14px;
+}
+.shelf-track .card { flex: 0 0 clamp(210px, 19vw, 264px); scroll-snap-align: start; }
+@media (max-width: 48rem) {
+  .shelf-track .card { flex-basis: min(70vw, 300px); }
+  .shelf-arrow { flex-basis: 38px; width: 38px; font-size: 22px; }
+}
+@media (max-width: 30rem) {
+  .shelf-head { align-items: start; flex-direction: column; gap: 4px; }
+  .shelf-arrow { display: none; }
+  .shelf-track .card { flex-basis: 78vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shelf-track { scroll-behavior: auto; }
+}

@@ -9,6 +9,7 @@ const els = {
   contador:    document.getElementById('contador'),
   categoriasGrid: document.getElementById('categoriasGrid'),
   busca:       document.getElementById('busca'),
+  shelves:     document.getElementById('shelves'),
 };
 
 let produtos = [];
@@ -53,6 +54,15 @@ function moneyFromApi(v) {
   return Number.isFinite(n) ? Math.round(n / 1000) / 100 : null;
 }
 
+function imagemAbsoluta(v) {
+  if (!v) return '';
+  const s = String(v);
+  if (s.startsWith('http')) return s;
+  let nome = s.split('/').pop();
+  if (!/\.(avif|jpe?g|png|webp)$/i.test(nome)) nome += '.avif';
+  return 'https://down-br.img.susercontent.com/' + nome;
+}
+
 async function fetchCatalogoAoVivo() {
   const uuId = (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx');
   const deviceId = uuId.replace(/-/g, '').slice(0, 16).toUpperCase();
@@ -87,7 +97,7 @@ async function fetchCatalogoAoVivo() {
         id: String(item.linkId),
         itemId: String((card.itemData || {}).itemid || ''),
         nome: (asset.name || item.linkName || '').trim(),
-        imagem: asset.image || item.image || '',
+        imagem: imagemAbsoluta(item.image || asset.image),
         link: item.link || '',
         preco,
         preco_original: desc ? moneyFromApi(ip.originalPrice) : null,
@@ -304,6 +314,31 @@ const CATEGORIAS = [
   { id: 'alimentos',   label: 'Alimentos' },
 ];
 
+function scoreDestaque(p) {
+  const desconto = Number(p.desconto || 0);
+  const txt = String(p.vendidos || '').toLowerCase();
+  const m = txt.match(/([\d.,]+)\s*mil/i);
+  let vendidos = m ? parseFloat(m[1].replace(',', '.')) * 1000 : (parseFloat((txt.match(/[\d.,]+/) || ['0'])[0].replace(',', '.')) || 0);
+  return desconto * 1000 + Math.min(vendidos, 1000000);
+}
+
+function verTodasCategoria(cat) {
+  currentCat = cat;
+  if (els.catsBar) {
+    els.catsBar.querySelectorAll('.chip').forEach(b => {
+      const ativa = b.dataset.cat === cat;
+      b.classList.toggle('active', ativa);
+      b.setAttribute('aria-selected', ativa ? 'true' : 'false');
+    });
+  }
+  render();
+  const alvo = document.getElementById('todos');
+  if (alvo) {
+    const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    alvo.scrollIntoView({ behavior: reduzido ? 'auto' : 'smooth', block: 'start' });
+  }
+}
+
 function renderCats() {
   const counts = {};
   for (const c of CATEGORIAS) {
@@ -325,22 +360,46 @@ function renderCats() {
       });
     });
   }
-  if (els.categoriasGrid) {
-    const keys = CATEGORIAS.filter(c => c.id !== 'all' && counts[c.id] > 0).map(c => c.id);
-    els.categoriasGrid.innerHTML = keys.map(k => {
-      const metaLabel = (CATEGORIAS.find(c => c.id === k) || {}).label || k;
-      const sample = produtos.find(p => p.categoria === k);
-      const img = sample ? sample.imagem : '';
+
+  // Uma dobra por categoria com até 6 destaques objetivos (desconto x vendidos).
+  if (els.shelves) {
+    els.shelves.innerHTML = CATEGORIAS.filter(c => c.id !== 'all' && counts[c.id] > 0).map(c => {
+      const destaques = produtos
+        .filter(p => p.categoria === c.id && !p.esgotado)
+        .sort((x, y) => scoreDestaque(y) - scoreDestaque(x))
+        .slice(0, 6);
+      const cards = destaques.map(renderCard).join('');
       return `
-        <a class="card fadeup" href="#ofertas" aria-label="Ver ${escapeAttr(metaLabel)}: ${counts[k]} ofertas">
-          <div class="card-img"><img src="${escapeAttr(img)}" alt="${escapeAttr(metaLabel)}" loading="lazy" onerror="this.onerror=null;this.src='placeholder.svg'" /></div>
-          <div class="card-body">
-            <h3 class="card-title" style="min-height:0">${escapeHTML(metaLabel)}</h3>
-            <p class="card-meta">${counts[k]} ofertas</p>
-            <span class="card-cta">Ver ofertas →</span>
+      <section class="section shelf" id="shelf-${escapeAttr(c.id)}" aria-labelledby="h-shelf-${escapeAttr(c.id)}">
+        <div class="container">
+          <div class="section-head shelf-head">
+            <div>
+              <h2 id="h-shelf-${escapeAttr(c.id)}">${escapeHTML(c.label)}</h2>
+              <p class="muted">${counts[c.id]} ofertas · seleção com desconto real</p>
+            </div>
+            <button class="btn-link-text shelf-link" type="button" data-cat="${escapeAttr(c.id)}">Ver todas as ${counts[c.id]} ofertas →</button>
           </div>
-        </a>`;
+          <div class="shelf-row">
+            <button class="shelf-arrow prev" type="button" data-cat="${escapeAttr(c.id)}" data-dir="prev" aria-label="Produtos anteriores de ${escapeAttr(c.label)}">‹</button>
+            <div class="shelf-track" id="track-${escapeAttr(c.id)}">${cards}</div>
+            <button class="shelf-arrow next" type="button" data-cat="${escapeAttr(c.id)}" data-dir="next" aria-label="Próximos produtos de ${escapeAttr(c.label)}">›</button>
+          </div>
+        </div>
+      </section>`;
     }).join('');
+
+    els.shelves.querySelectorAll('.shelf-link').forEach(btn => {
+      btn.addEventListener('click', () => verTodasCategoria(btn.dataset.cat));
+    });
+    els.shelves.querySelectorAll('.shelf-arrow').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const track = document.getElementById('track-' + btn.dataset.cat);
+        if (!track) return;
+        const step = Math.max(track.clientWidth * 0.8, 260);
+        const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        track.scrollBy({ left: btn.dataset.dir === 'next' ? step : -step, behavior: reducido ? 'auto' : 'smooth' });
+      });
+    });
   }
 }
 
