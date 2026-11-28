@@ -9,19 +9,21 @@
     "categoria": "limpeza",
     "badge": "Fixado",
     "imagem": "https://down-tx-br.img.susercontent.com/br-11134207-820lf-mlry6swe21vq1d.avif",
-    "link": "https://s.shopee.com.br/1W0RycHa9W"
+    "link": "https://s.shopee.com.br/1W0RycHa9W",
+    "esgotado": true
   },
   {
     "id": "46717633",
     "nome": "Tampas De Plástico Descartável100/200/300 Para Alimento Toucas Descartáveis Cozinha Multiuso",
     "preco": 21.99,
     "preco_original": 60.0,
-    "vendidos": "70mil+ Vendido(s)",
+    "vendidos": "80mil+ Vendido(s)",
     "desconto": "63",
     "categoria": "cozinha",
     "badge": null,
     "imagem": "https://down-bs-br.img.susercontent.com/br-11134207-81ztc-mjijmrzn5jb748.avif",
-    "link": "https://s.shopee.com.br/5LDV5tWDBK"
+    "link": "https://s.shopee.com.br/5LDV5tWDBK",
+    "esgotado": false
   },
   {
     "id": "42850756",
@@ -33,7 +35,8 @@
     "categoria": "tech",
     "badge": null,
     "imagem": "https://down-tx-br.img.susercontent.com/br-11134207-820lf-mnbrj8j1ntvkca.avif",
-    "link": "https://s.shopee.com.br/5VVQhbK5v5"
+    "link": "https://s.shopee.com.br/5VVQhbK5v5",
+    "esgotado": false
   },
   {
     "id": "42473784",
@@ -45,19 +48,21 @@
     "categoria": "moda",
     "badge": null,
     "imagem": "https://down-bs-br.img.susercontent.com/br-11134207-820lm-mqhx7dp5pp1db8.avif",
-    "link": "https://s.shopee.com.br/AUtybGdcGW"
+    "link": "https://s.shopee.com.br/AUtybGdcGW",
+    "esgotado": false
   },
   {
     "id": "42473695",
     "nome": "Farinha de Castanha de Caju farinha de amêndoas de caju SEM GLÚTEN 1KG - artesanal Não contém glúten",
     "preco": 18.85,
     "preco_original": null,
-    "vendidos": "975 Vendido(s)",
+    "vendidos": "1mil+ Vendido(s)",
     "desconto": null,
     "categoria": "alimentos",
     "badge": null,
     "imagem": "https://down-bs-br.img.susercontent.com/br-11134207-820ln-mqkilx6butj431.avif",
-    "link": "https://s.shopee.com.br/8KpU1CAQMh"
+    "link": "https://s.shopee.com.br/8KpU1CAQMh",
+    "esgotado": false
   },
   {
     "id": "42473534",
@@ -69,7 +74,8 @@
     "categoria": "moda",
     "badge": null,
     "imagem": "https://down-bs-br.img.susercontent.com/br-11134207-820lt-mrpdjfz6pgxy60.avif",
-    "link": "https://s.shopee.com.br/7AdWcrFJUr"
+    "link": "https://s.shopee.com.br/7AdWcrFJUr",
+    "esgotado": false
   },
   {
     "id": "30315510",
@@ -81,7 +87,8 @@
     "categoria": "moda",
     "badge": null,
     "imagem": "br-11134207-7r98o-lsss0fp6ziuc66",
-    "link": "https://s.shopee.com.br/2qQ5VqPCAj"
+    "link": "https://s.shopee.com.br/2qQ5VqPCAj",
+    "esgotado": false
   },
   {
     "id": "42318964",
@@ -93,7 +100,8 @@
     "categoria": "limpeza",
     "badge": null,
     "imagem": "https://down-zl-br.img.susercontent.com/br-11134207-820lz-mr7x31w9b9xh26.avif",
-    "link": "https://s.shopee.com.br/30ntlRE3gg"
+    "link": "https://s.shopee.com.br/30ntlRE3gg",
+    "esgotado": false
   },
   {
     "id": "42318874",
@@ -105,7 +113,8 @@
     "categoria": "alimentos",
     "badge": null,
     "imagem": "https://down-zl-br.img.susercontent.com/br-11134207-7r98o-mb3ukaatdpcfe8.avif",
-    "link": "https://s.shopee.com.br/30ntlK3pB7"
+    "link": "https://s.shopee.com.br/30ntlK3pB7",
+    "esgotado": false
   },
   {
     "id": "42318837",
@@ -117,7 +126,8 @@
     "categoria": "alimentos",
     "badge": null,
     "imagem": "https://down-zl-br.img.susercontent.com/br-11134207-7r98o-manmojilmltl57.avif",
-    "link": "https://s.shopee.com.br/50Yy8votDp"
+    "link": "https://s.shopee.com.br/50Yy8votDp",
+    "esgotado": false
   },
   {
     "id": "42318803",
@@ -129,7 +139,8 @@
     "categoria": "alimentos",
     "badge": null,
     "imagem": "https://down-zl-br.img.susercontent.com/sg-11134201-820mr-mncwtd6hn1fl7f.avif",
-    "link": "https://s.shopee.com.br/6VNlvckvsV"
+    "link": "https://s.shopee.com.br/6VNlvckvsV",
+    "esgotado": false
   },
   {
     "id": "42318774",
@@ -141,19 +152,21 @@
     "categoria": "alimentos",
     "badge": null,
     "imagem": "https://down-zl-br.img.susercontent.com/br-11134201-820lb-mqxahqsjsg7bc5.avif",
-    "link": "https://s.shopee.com.br/7VGJ7Ow0e8"
+    "link": "https://s.shopee.com.br/7VGJ7Ow0e8",
+    "esgotado": false
   },
   {
     "id": "42318627",
     "nome": "Semente de Chia Natural – Rica em Fibras, Ômega 3 e Proteínas | Saúde e Dieta",
     "preco": 11.99,
     "preco_original": 30.0,
-    "vendidos": "339 Vendido(s)",
+    "vendidos": "341 Vendido(s)",
     "desconto": "60",
     "categoria": "alimentos",
     "badge": null,
     "imagem": "https://down-zl-br.img.susercontent.com/br-11134207-820mh-mm7w7v3u25tw5e.avif",
-    "link": "https://s.shopee.com.br/2LYCxhKrQx"
+    "link": "https://s.shopee.com.br/2LYCxhKrQx",
+    "esgotado": false
   },
   {
     "id": "42318521",
@@ -165,7 +178,8 @@
     "categoria": "alimentos",
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/br-11134207-820mc-mm8z1d4hknbaa4",
-    "link": "https://s.shopee.com.br/70K2W5PXd3"
+    "link": "https://s.shopee.com.br/70K2W5PXd3",
+    "esgotado": false
   },
   {
     "id": "42318469",
@@ -177,7 +191,8 @@
     "categoria": "alimentos",
     "badge": null,
     "imagem": "https://down-zl-br.img.susercontent.com/br-11134207-820mc-mm8z1d4hknbaa4.avif",
-    "link": "https://s.shopee.com.br/9056tfFx4B"
+    "link": "https://s.shopee.com.br/9056tfFx4B",
+    "esgotado": false
   },
   {
     "id": "42318166",
@@ -189,7 +204,8 @@
     "categoria": "alimentos",
     "badge": null,
     "imagem": "https://down-tx-br.img.susercontent.com/br-11134207-81zto-mkxs227g9m2q07.avif",
-    "link": "https://s.shopee.com.br/8V8qIP8o8u"
+    "link": "https://s.shopee.com.br/8V8qIP8o8u",
+    "esgotado": false
   },
   {
     "id": "42318120",
@@ -201,31 +217,34 @@
     "categoria": "alimentos",
     "badge": null,
     "imagem": "https://down-tx-br.img.susercontent.com/br-11134207-820le-moy009e8iwat49.avif",
-    "link": "https://s.shopee.com.br/7pt9V7hYN5"
+    "link": "https://s.shopee.com.br/7pt9V7hYN5",
+    "esgotado": false
   },
   {
     "id": "42318068",
     "nome": "Chá Camomila + Erva Doce a Granel Aromático e Natural",
     "preco": 16.9,
     "preco_original": 26.9,
-    "vendidos": "404 Vendido(s)",
+    "vendidos": "427 Vendido(s)",
     "desconto": "37",
     "categoria": "alimentos",
     "badge": null,
     "imagem": "https://down-tx-br.img.susercontent.com/sg-11134201-8259j-mqz70hkhiww235.avif",
-    "link": "https://s.shopee.com.br/4VchWuIwMV"
+    "link": "https://s.shopee.com.br/4VchWuIwMV",
+    "esgotado": false
   },
   {
     "id": "42318005",
     "nome": "Quinoa Em Grão Branca Importada Premium",
     "preco": 12.99,
     "preco_original": 19.99,
-    "vendidos": "325 Vendido(s)",
+    "vendidos": "349 Vendido(s)",
     "desconto": "35",
     "categoria": "alimentos",
     "badge": null,
     "imagem": "https://down-tx-br.img.susercontent.com/br-11134201-820m8-mqxu76hadn2f4c.avif",
-    "link": "https://s.shopee.com.br/8KpQ5r2N4C"
+    "link": "https://s.shopee.com.br/8KpQ5r2N4C",
+    "esgotado": false
   },
   {
     "id": "42317592",
@@ -237,7 +256,8 @@
     "categoria": "alimentos",
     "badge": null,
     "imagem": "https://down-zl-br.img.susercontent.com/br-11134207-820lf-mngd3ilv5vyabf.avif",
-    "link": "https://s.shopee.com.br/7pt9UPdKQH"
+    "link": "https://s.shopee.com.br/7pt9UPdKQH",
+    "esgotado": false
   },
   {
     "id": "42279372",
@@ -249,7 +269,8 @@
     "categoria": "alimentos",
     "badge": null,
     "imagem": "https://down-aka-br.img.susercontent.com/br-11134207-820ls-mmc7cabm0pok4d.avif",
-    "link": "https://s.shopee.com.br/5foe8YS2x3"
+    "link": "https://s.shopee.com.br/5foe8YS2x3",
+    "esgotado": false
   },
   {
     "id": "42220760",
@@ -261,7 +282,8 @@
     "categoria": "alimentos",
     "badge": null,
     "imagem": "https://down-bs-br.img.susercontent.com/br-11134207-81ztm-mkzvxinnka9ud1.avif",
-    "link": "https://s.shopee.com.br/80CXgObJxK"
+    "link": "https://s.shopee.com.br/80CXgObJxK",
+    "esgotado": false
   },
   {
     "id": "37992512",
@@ -273,7 +295,8 @@
     "categoria": "cozinha",
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/sg-11134201-7rd3t-lu9cxlgfrrjnf3",
-    "link": "https://s.shopee.com.br/1qaPVx86Kh"
+    "link": "https://s.shopee.com.br/1qaPVx86Kh",
+    "esgotado": false
   },
   {
     "id": "34370738",
@@ -285,7 +308,8 @@
     "categoria": "moda",
     "badge": null,
     "imagem": "https://down-bs-br.img.susercontent.com/sg-11134201-7rdy9-m0ooxyln6mhabf.avif",
-    "link": "https://s.shopee.com.br/2Vomzz6BBq"
+    "link": "https://s.shopee.com.br/2Vomzz6BBq",
+    "esgotado": false
   },
   {
     "id": "34370668",
@@ -297,7 +321,8 @@
     "categoria": "moda",
     "badge": null,
     "imagem": "https://down-bs-br.img.susercontent.com/9ad805498b1e3504e1f79de9b7815e02.avif",
-    "link": "https://s.shopee.com.br/6feLxTYyeQ"
+    "link": "https://s.shopee.com.br/6feLxTYyeQ",
+    "esgotado": false
   },
   {
     "id": "31434356",
@@ -309,7 +334,8 @@
     "categoria": "moda",
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/br-11134207-7r98o-lzw43k3haecl96",
-    "link": "https://s.shopee.com.br/6fdFM9EeJU"
+    "link": "https://s.shopee.com.br/6fdFM9EeJU",
+    "esgotado": false
   },
   {
     "id": "31434211",
@@ -321,19 +347,21 @@
     "categoria": "casa",
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/br-11134207-7r98o-m8p40jg6868h55",
-    "link": "https://s.shopee.com.br/7Ksw9AhYLi"
+    "link": "https://s.shopee.com.br/7Ksw9AhYLi",
+    "esgotado": false
   },
   {
     "id": "30315513",
     "nome": "Protetor De Bordas Portas Veiculo Universal Carro - 10 Metros - Preto",
     "preco": 19.0,
     "preco_original": 20.0,
-    "vendidos": "430 Vendido(s)",
+    "vendidos": "489 Vendido(s)",
     "desconto": "5",
     "categoria": "banho-e-cama",
     "badge": null,
     "imagem": "br-11134207-7r98o-m28ln0qcgynlae",
-    "link": "https://s.shopee.com.br/9fGqvQvc6y"
+    "link": "https://s.shopee.com.br/9fGqvQvc6y",
+    "esgotado": false
   },
   {
     "id": "30509181",
@@ -345,7 +373,8 @@
     "categoria": "casa",
     "badge": null,
     "imagem": "br-11134207-7r98o-m1zip1earbvof7",
-    "link": "https://s.shopee.com.br/808cwMbYt5"
+    "link": "https://s.shopee.com.br/808cwMbYt5",
+    "esgotado": false
   },
   {
     "id": "30315487",
@@ -357,7 +386,8 @@
     "categoria": "casa",
     "badge": null,
     "imagem": "br-11134207-7r98o-m3ryxrnwikoo41",
-    "link": "https://s.shopee.com.br/AKWXieB4yj"
+    "link": "https://s.shopee.com.br/AKWXieB4yj",
+    "esgotado": false
   },
   {
     "id": "30315499",
@@ -369,7 +399,8 @@
     "categoria": "tech",
     "badge": null,
     "imagem": "sg-11134201-7rd47-lu9di1g2p76439",
-    "link": "https://s.shopee.com.br/1Vv9CPDlu2"
+    "link": "https://s.shopee.com.br/1Vv9CPDlu2",
+    "esgotado": false
   },
   {
     "id": "30565703",
@@ -381,7 +412,8 @@
     "categoria": "moda",
     "badge": null,
     "imagem": "br-11134207-81z1k-mdvp2cinkqv761",
-    "link": "https://s.shopee.com.br/808cwLOd3x"
+    "link": "https://s.shopee.com.br/808cwLOd3x",
+    "esgotado": false
   },
   {
     "id": "30794810",
@@ -393,7 +425,8 @@
     "categoria": "casa",
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/sg-11134201-7rd6x-luv5vclgwaxb45",
-    "link": "https://s.shopee.com.br/7AZGBO45ye"
+    "link": "https://s.shopee.com.br/7AZGBO45ye",
+    "esgotado": false
   },
   {
     "id": "30794746",
@@ -405,7 +438,8 @@
     "categoria": "banho-e-cama",
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/br-11134207-81z1k-mhmmzlomujgh97",
-    "link": "https://s.shopee.com.br/60NInB5ozh"
+    "link": "https://s.shopee.com.br/60NInB5ozh",
+    "esgotado": false
   },
   {
     "id": "30315494",
@@ -417,19 +451,21 @@
     "categoria": "moda",
     "badge": null,
     "imagem": "br-11134207-81z1k-mgcpzenwj0908e",
-    "link": "https://s.shopee.com.br/9Kdkh2COFc"
+    "link": "https://s.shopee.com.br/9Kdkh2COFc",
+    "esgotado": false
   },
   {
     "id": "30669315",
     "nome": "Kit Calcinha Boxer Menina Algodão – 3/6/9/12 Unidades | Macia e Confortável ATENÇÃO: Modelagem Peque",
     "preco": 21.9,
     "preco_original": 49.9,
-    "vendidos": "7mil+ Vendido(s)",
+    "vendidos": "8mil+ Vendido(s)",
     "desconto": "56",
     "categoria": "moda",
     "badge": null,
     "imagem": "br-11134207-820mb-mlfny48vszyed8",
-    "link": "https://s.shopee.com.br/9Kdkh2C7Ao"
+    "link": "https://s.shopee.com.br/9Kdkh2C7Ao",
+    "esgotado": false
   },
   {
     "id": "30565630",
@@ -441,7 +477,8 @@
     "categoria": "moda",
     "badge": null,
     "imagem": "br-11134207-81z1k-me1hpe7lv6kg8d",
-    "link": "https://s.shopee.com.br/1gEGnbcJJQ"
+    "link": "https://s.shopee.com.br/1gEGnbcJJQ",
+    "esgotado": false
   },
   {
     "id": "30565767",
@@ -453,7 +490,8 @@
     "categoria": "casa",
     "badge": null,
     "imagem": "br-11134207-81z1k-mi59t0ijd1ja72",
-    "link": "https://s.shopee.com.br/8V4aw9ltlx"
+    "link": "https://s.shopee.com.br/8V4aw9ltlx",
+    "esgotado": false
   },
   {
     "id": "30315491",
@@ -465,7 +503,8 @@
     "categoria": "moda",
     "badge": null,
     "imagem": "br-11134207-81z1k-mf04zn7hgd8l8a",
-    "link": "https://s.shopee.com.br/3LMUmeF2uK"
+    "link": "https://s.shopee.com.br/3LMUmeF2uK",
+    "esgotado": false
   },
   {
     "id": "30670495",
@@ -477,7 +516,8 @@
     "categoria": "tech",
     "badge": null,
     "imagem": "https://down-bs-br.img.susercontent.com/br-11134201-7r98o-lnutbisib39j9f.avif",
-    "link": "https://s.shopee.com.br/3VfuybaDvP"
+    "link": "https://s.shopee.com.br/3VfuybaDvP",
+    "esgotado": false
   },
   {
     "id": "30670378",
@@ -489,7 +529,8 @@
     "categoria": "cozinha",
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/sg-11134201-8260i-mki6mjh7ny85a7",
-    "link": "https://s.shopee.com.br/LitCTPZF2"
+    "link": "https://s.shopee.com.br/LitCTPZF2",
+    "esgotado": false
   },
   {
     "id": "30670315",
@@ -501,7 +542,8 @@
     "categoria": "cozinha",
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/br-11134207-81z1k-me7a0j4a1ddt30",
-    "link": "https://s.shopee.com.br/AKWF6djXON"
+    "link": "https://s.shopee.com.br/AKWF6djXON",
+    "esgotado": false
   },
   {
     "id": "30670186",
@@ -513,7 +555,8 @@
     "categoria": "banho-e-cama",
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/sg-11134201-7reo2-mdumnv61jg0tf7",
-    "link": "https://s.shopee.com.br/8V4av0WzjZ"
+    "link": "https://s.shopee.com.br/8V4av0WzjZ",
+    "esgotado": false
   },
   {
     "id": "30669986",
@@ -525,7 +568,8 @@
     "categoria": "casa",
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/br-11134207-7r98o-md1zxqkzk4jlbc",
-    "link": "https://s.shopee.com.br/7VC3irzf9u"
+    "link": "https://s.shopee.com.br/7VC3irzf9u",
+    "esgotado": false
   },
   {
     "id": "30669470",
@@ -537,19 +581,21 @@
     "categoria": "moda",
     "badge": null,
     "imagem": "https://down-bs-br.img.susercontent.com/br-11134207-81z1k-mgp7n8g9up6v54.avif",
-    "link": "https://s.shopee.com.br/9pZyUQa2BL"
+    "link": "https://s.shopee.com.br/9pZyUQa2BL",
+    "esgotado": false
   },
   {
     "id": "30565910",
     "nome": "Chaleira Elétrica de Vidro/Inoxidável,1.8L 127V/220V Tampa e Desligamento Automático",
     "preco": 47.96,
     "preco_original": 119.96,
-    "vendidos": "7mil+ Vendido(s)",
+    "vendidos": "8mil+ Vendido(s)",
     "desconto": "60",
     "categoria": "cozinha",
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/br-11134207-81z1k-meesecphbbi9dd",
-    "link": "https://s.shopee.com.br/4qBFnLbRke"
+    "link": "https://s.shopee.com.br/4qBFnLbRke",
+    "esgotado": false
   },
   {
     "id": "30565700",
@@ -561,7 +607,8 @@
     "categoria": "moda",
     "badge": null,
     "imagem": "br-11134207-81z1k-mgco2t9qhog0e2",
-    "link": "https://s.shopee.com.br/W2GcyoqLF"
+    "link": "https://s.shopee.com.br/W2GcyoqLF",
+    "esgotado": false
   },
   {
     "id": "30565701",
@@ -573,7 +620,8 @@
     "categoria": "moda",
     "badge": null,
     "imagem": "9454f18bf791b1845c7d6ffab7d4a4a9",
-    "link": "https://s.shopee.com.br/16023qkMA"
+    "link": "https://s.shopee.com.br/16023qkMA",
+    "esgotado": false
   },
   {
     "id": "30565702",
@@ -585,7 +633,8 @@
     "categoria": "moda",
     "badge": null,
     "imagem": "br-11134207-7r98o-mbo8zhosr0ih2d",
-    "link": "https://s.shopee.com.br/BPQEMq71D"
+    "link": "https://s.shopee.com.br/BPQEMq71D",
+    "esgotado": false
   },
   {
     "id": "30565704",
@@ -597,7 +646,8 @@
     "categoria": "tech",
     "badge": null,
     "imagem": "cn-11134207-7qukw-lgjmegn52any5e",
-    "link": "https://s.shopee.com.br/2VnL0ehEHh"
+    "link": "https://s.shopee.com.br/2VnL0ehEHh",
+    "esgotado": false
   },
   {
     "id": "30565705",
@@ -609,7 +659,8 @@
     "categoria": "moda",
     "badge": null,
     "imagem": "06d32460a2a7e0afa1f01d1e6c2d8bd7",
-    "link": "https://s.shopee.com.br/20r4Pjj8Ic"
+    "link": "https://s.shopee.com.br/20r4Pjj8Ic",
+    "esgotado": false
   },
   {
     "id": "30565527",
@@ -621,7 +672,8 @@
     "categoria": "cozinha",
     "badge": null,
     "imagem": "sg-11134201-824j3-mf91f68k1n9q0a",
-    "link": "https://s.shopee.com.br/60NDAWQrB5"
+    "link": "https://s.shopee.com.br/60NDAWQrB5",
+    "esgotado": false
   },
   {
     "id": "30565528",
@@ -633,7 +685,8 @@
     "categoria": "cozinha",
     "badge": null,
     "imagem": "br-11134207-81z1k-mgqyauzfcc8wdf",
-    "link": "https://s.shopee.com.br/5q3myDRUW4"
+    "link": "https://s.shopee.com.br/5q3myDRUW4",
+    "esgotado": false
   },
   {
     "id": "30565529",
@@ -645,7 +698,8 @@
     "categoria": "cozinha",
     "badge": null,
     "imagem": "br-11134207-820lc-mlqhtfx2k9on44",
-    "link": "https://s.shopee.com.br/5fkMluS7r3"
+    "link": "https://s.shopee.com.br/5fkMluS7r3",
+    "esgotado": true
   },
   {
     "id": "30565530",
@@ -657,19 +711,21 @@
     "categoria": "cozinha",
     "badge": null,
     "imagem": "br-11134207-820ln-mly8ze0kcdmu00",
-    "link": "https://s.shopee.com.br/5VQwZbSlC2"
+    "link": "https://s.shopee.com.br/5VQwZbSlC2",
+    "esgotado": false
   },
   {
     "id": "30565531",
     "nome": "Cozedor Elétrico Multifuncional De Ovo Milho A Vapor De Leite Rápido De Tripla Camada Coze",
     "preco": 32.99,
     "preco_original": 65.0,
-    "vendidos": "10mil+ Vendido(s)",
+    "vendidos": "20mil+ Vendido(s)",
     "desconto": "49",
     "categoria": "cozinha",
     "badge": null,
     "imagem": "br-11134207-81z1k-mg6jrghw8s1sbe",
-    "link": "https://s.shopee.com.br/5L7WNITOX1"
+    "link": "https://s.shopee.com.br/5L7WNITOX1",
+    "esgotado": false
   },
   {
     "id": "30565532",
@@ -681,7 +737,8 @@
     "categoria": "cozinha",
     "badge": null,
     "imagem": "sg-11134201-7rd4q-lvkgz6kjwgt9b0",
-    "link": "https://s.shopee.com.br/7porLtJsSW"
+    "link": "https://s.shopee.com.br/7porLtJsSW",
+    "esgotado": false
   },
   {
     "id": "30565533",
@@ -693,7 +750,8 @@
     "categoria": "cozinha",
     "badge": null,
     "imagem": "sg-11134201-7rd4k-lu5etfkbmlecf4",
-    "link": "https://s.shopee.com.br/7fVR9aKVnV"
+    "link": "https://s.shopee.com.br/7fVR9aKVnV",
+    "esgotado": false
   },
   {
     "id": "30565534",
@@ -705,7 +763,8 @@
     "categoria": "cozinha",
     "badge": null,
     "imagem": "sg-11134201-7qvfa-lik6kmpy0bgtbf",
-    "link": "https://s.shopee.com.br/7VC0xHL98U"
+    "link": "https://s.shopee.com.br/7VC0xHL98U",
+    "esgotado": false
   },
   {
     "id": "30315486",
@@ -717,7 +776,8 @@
     "categoria": "tech",
     "badge": null,
     "imagem": "sg-11134201-824gk-mfmojbabmuq221",
-    "link": "https://s.shopee.com.br/5Ao6Ac3z76"
+    "link": "https://s.shopee.com.br/5Ao6Ac3z76",
+    "esgotado": false
   },
   {
     "id": "30565383",
@@ -729,7 +789,8 @@
     "categoria": "banho-e-cama",
     "badge": null,
     "imagem": "https://down-ws-br.img.susercontent.com/br-11134207-81z1k-mef4ovqhc9hf89.avif",
-    "link": "https://s.shopee.com.br/qf70XVtz6"
+    "link": "https://s.shopee.com.br/qf70XVtz6",
+    "esgotado": false
   },
   {
     "id": "30509059",
@@ -741,7 +802,8 @@
     "categoria": "banho-e-cama",
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/br-11134207-7r98o-m6nf0kpaoje8a6",
-    "link": "https://s.shopee.com.br/4qBEEl5i70"
+    "link": "https://s.shopee.com.br/4qBEEl5i70",
+    "esgotado": false
   },
   {
     "id": "30508957",
@@ -753,7 +815,8 @@
     "categoria": "banho-e-cama",
     "badge": null,
     "imagem": "https://down-bs-br.img.susercontent.com/br-11134207-7r98o-m8hpl5yislwxf7.avif",
-    "link": "https://s.shopee.com.br/808G0K9GFc"
+    "link": "https://s.shopee.com.br/808G0K9GFc",
+    "esgotado": false
   },
   {
     "id": "30508908",
@@ -765,7 +828,8 @@
     "categoria": "limpeza",
     "badge": null,
     "imagem": "https://down-bs-br.img.susercontent.com/br-11134207-7r98o-lwu59lsizeky64.avif",
-    "link": "https://s.shopee.com.br/3fzGqBq3vM"
+    "link": "https://s.shopee.com.br/3fzGqBq3vM",
+    "esgotado": false
   },
   {
     "id": "30508705",
@@ -777,7 +841,8 @@
     "categoria": "tech",
     "badge": null,
     "imagem": "https://down-bs-br.img.susercontent.com/sg-11134201-822za-mhw00qwjmewxd7.avif",
-    "link": "https://s.shopee.com.br/10yVeJFqlp"
+    "link": "https://s.shopee.com.br/10yVeJFqlp",
+    "esgotado": true
   },
   {
     "id": "30477123",
@@ -789,7 +854,8 @@
     "categoria": "limpeza",
     "badge": null,
     "imagem": "https://down-tx-br.img.susercontent.com/cn-11134207-820l4-mijmw6fv0q9w96.avif",
-    "link": "https://s.shopee.com.br/6VJRKM7NCw"
+    "link": "https://s.shopee.com.br/6VJRKM7NCw",
+    "esgotado": false
   },
   {
     "id": "30470882",
@@ -801,7 +867,8 @@
     "categoria": "moda",
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/br-11134207-7r98o-lzw43k3haecl96",
-    "link": "https://s.shopee.com.br/60NAdD6fp1"
+    "link": "https://s.shopee.com.br/60NAdD6fp1",
+    "esgotado": false
   },
   {
     "id": "30315473",
@@ -813,7 +880,8 @@
     "categoria": "casa",
     "badge": null,
     "imagem": "sg-11134201-7rat5-maycrzwlk7sm1b",
-    "link": "https://s.shopee.com.br/8fNvo4AvtQ"
+    "link": "https://s.shopee.com.br/8fNvo4AvtQ",
+    "esgotado": false
   },
   {
     "id": "30315505",
@@ -825,7 +893,8 @@
     "categoria": "casa",
     "badge": null,
     "imagem": "br-11134207-7r98o-m7uwbc028soyc1",
-    "link": "https://s.shopee.com.br/4qBDEzm3az"
+    "link": "https://s.shopee.com.br/4qBDEzm3az",
+    "esgotado": false
   },
   {
     "id": "30315511",
@@ -837,19 +906,21 @@
     "categoria": "tech",
     "badge": null,
     "imagem": "br-11134207-81ztc-mjkudppvrnr769",
-    "link": "https://s.shopee.com.br/5Ao3daPbbb"
+    "link": "https://s.shopee.com.br/5Ao3daPbbb",
+    "esgotado": false
   },
   {
     "id": "30315526",
     "nome": "Kit com 2 Toalhas de Rosto Academia Camesa 45x70cm Algodão Super Macia Com alta absorção",
     "preco": 24.99,
     "preco_original": 49.99,
-    "vendidos": "749 Vendido(s)",
+    "vendidos": "789 Vendido(s)",
     "desconto": "50",
     "categoria": "banho-e-cama",
     "badge": null,
     "imagem": "br-11134207-81z1k-miev5b3lnt3aa9",
-    "link": "https://s.shopee.com.br/1BHusEER2V"
+    "link": "https://s.shopee.com.br/1BHusEER2V",
+    "esgotado": false
   },
   {
     "id": "30315490",
@@ -861,7 +932,8 @@
     "categoria": "tech",
     "badge": null,
     "imagem": "sg-11134201-822za-mhw00qwjmewxd7",
-    "link": "https://s.shopee.com.br/8fNvnzd4il"
+    "link": "https://s.shopee.com.br/8fNvnzd4il",
+    "esgotado": true
   },
   {
     "id": "30315518",
@@ -873,7 +945,8 @@
     "categoria": "limpeza",
     "badge": null,
     "imagem": "br-11134207-81z1k-meq6iekk0cn675",
-    "link": "https://s.shopee.com.br/AUpZzLFAxZ"
+    "link": "https://s.shopee.com.br/AUpZzLFAxZ",
+    "esgotado": false
   },
   {
     "id": "30315485",
@@ -885,7 +958,8 @@
     "categoria": "cozinha",
     "badge": null,
     "imagem": "sg-11134201-7rd4r-lu5esjrs5ib9b0",
-    "link": "https://s.shopee.com.br/8fNvnxrUlj"
+    "link": "https://s.shopee.com.br/8fNvnxrUlj",
+    "esgotado": false
   },
   {
     "id": "30315519",
@@ -897,7 +971,8 @@
     "categoria": "casa",
     "badge": null,
     "imagem": "sg-11134201-7ravg-mb35ub94al7t5a",
-    "link": "https://s.shopee.com.br/4LEwdz8G2M"
+    "link": "https://s.shopee.com.br/4LEwdz8G2M",
+    "esgotado": false
   },
   {
     "id": "30315477",
@@ -909,7 +984,8 @@
     "categoria": "limpeza",
     "badge": null,
     "imagem": "br-11134207-81z1k-miey7pwrlds219",
-    "link": "https://s.shopee.com.br/4qBDEtg5si"
+    "link": "https://s.shopee.com.br/4qBDEtg5si",
+    "esgotado": false
   },
   {
     "id": "30315482",
@@ -921,7 +997,8 @@
     "categoria": "tech",
     "badge": null,
     "imagem": "br-11134207-7r98o-mdfwe3r7lz21e7",
-    "link": "https://s.shopee.com.br/1LbL4SSsme"
+    "link": "https://s.shopee.com.br/1LbL4SSsme",
+    "esgotado": false
   },
   {
     "id": "30315512",
@@ -933,7 +1010,8 @@
     "categoria": "limpeza",
     "badge": null,
     "imagem": "72075b12d30295deb95075ba5b2448f2",
-    "link": "https://s.shopee.com.br/20r1rZkuMt"
+    "link": "https://s.shopee.com.br/20r1rZkuMt",
+    "esgotado": false
   },
   {
     "id": "30315503",
@@ -945,7 +1023,8 @@
     "categoria": "limpeza",
     "badge": null,
     "imagem": "sg-11134201-81ztt-miq3opj3isjq30",
-    "link": "https://s.shopee.com.br/2BAS3o89ch"
+    "link": "https://s.shopee.com.br/2BAS3o89ch",
+    "esgotado": false
   },
   {
     "id": "30315515",
@@ -957,7 +1036,8 @@
     "categoria": "tech",
     "badge": null,
     "imagem": "br-11134207-7r98o-mbbt58ouwcr331",
-    "link": "https://s.shopee.com.br/1VulGZ2ITR"
+    "link": "https://s.shopee.com.br/1VulGZ2ITR",
+    "esgotado": false
   },
   {
     "id": "30315489",
@@ -969,7 +1049,8 @@
     "categoria": "moda",
     "badge": null,
     "imagem": "sg-11134201-822yp-mi1ld06gb28371",
-    "link": "https://s.shopee.com.br/5q3kQVv0Km"
+    "link": "https://s.shopee.com.br/5q3kQVv0Km",
+    "esgotado": false
   },
   {
     "id": "30315476",
@@ -981,7 +1062,8 @@
     "categoria": "limpeza",
     "badge": null,
     "imagem": "br-11134207-7r98o-lu6th0uifrz9f6",
-    "link": "https://s.shopee.com.br/5L7TpZWhrb"
+    "link": "https://s.shopee.com.br/5L7TpZWhrb",
+    "esgotado": false
   },
   {
     "id": "30444775",
@@ -993,7 +1075,8 @@
     "categoria": "banho-e-cama",
     "badge": null,
     "imagem": "https://down-cvs-br.img.susercontent.com/br-11134207-7r98o-m2weqqysg6ad08.avif",
-    "link": "https://s.shopee.com.br/2qQ8J0mBvO"
+    "link": "https://s.shopee.com.br/2qQ8J0mBvO",
+    "esgotado": false
   },
   {
     "id": "30444204",
@@ -1005,7 +1088,8 @@
     "categoria": "casa",
     "badge": null,
     "imagem": "https://down-cvs-br.img.susercontent.com/sg-11134201-824jj-mfnw1dbb9slo05.avif",
-    "link": "https://s.shopee.com.br/1BHuJJD1bU"
+    "link": "https://s.shopee.com.br/1BHuJJD1bU",
+    "esgotado": false
   },
   {
     "id": "30422115",
@@ -1017,7 +1101,8 @@
     "categoria": "cozinha",
     "badge": null,
     "imagem": "https://down-tx-br.img.susercontent.com/sg-11134201-824j3-mf91f68k1n9q0a.avif",
-    "link": "https://s.shopee.com.br/900l7R8lYi"
+    "link": "https://s.shopee.com.br/900l7R8lYi",
+    "esgotado": false
   },
   {
     "id": "30421979",
@@ -1029,7 +1114,8 @@
     "categoria": "cozinha",
     "badge": null,
     "imagem": "https://down-tx-br.img.susercontent.com/br-11134207-81z1k-mgqyauzfcc8wdf.avif",
-    "link": "https://s.shopee.com.br/gLdC3AtgW"
+    "link": "https://s.shopee.com.br/gLdC3AtgW",
+    "esgotado": false
   },
   {
     "id": "30421661",
@@ -1041,7 +1127,8 @@
     "categoria": "limpeza",
     "badge": null,
     "imagem": "https://down-tx-br.img.susercontent.com/br-11134207-7r98o-mddf4cp576rlde.avif",
-    "link": "https://s.shopee.com.br/7VBxKRKXGk"
+    "link": "https://s.shopee.com.br/7VBxKRKXGk",
+    "esgotado": false
   },
   {
     "id": "30405616",
@@ -1053,7 +1140,8 @@
     "categoria": "banho-e-cama",
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/br-11134207-7r98o-ltwjwwwq5uudff",
-    "link": "https://s.shopee.com.br/AKW8KyEXGG"
+    "link": "https://s.shopee.com.br/AKW8KyEXGG",
+    "esgotado": false
   },
   {
     "id": "30405577",
@@ -1065,7 +1153,8 @@
     "categoria": "banho-e-cama",
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/br-11134207-81z1k-mhmmzlomujgh97",
-    "link": "https://s.shopee.com.br/40c4nGMf9I"
+    "link": "https://s.shopee.com.br/40c4nGMf9I",
+    "esgotado": false
   },
   {
     "id": "30315521",
@@ -1077,7 +1166,8 @@
     "categoria": "casa",
     "badge": null,
     "imagem": "br-11134207-7r98o-lna4gd02z1lb40",
-    "link": "https://s.shopee.com.br/4frjhDIDSG"
+    "link": "https://s.shopee.com.br/4frjhDIDSG",
+    "esgotado": false
   },
   {
     "id": "30315524",
@@ -1089,7 +1179,8 @@
     "categoria": "moda",
     "badge": null,
     "imagem": "f993532596490b23e33d1333ec5143a9",
-    "link": "https://s.shopee.com.br/5Ao0I8GJRP"
+    "link": "https://s.shopee.com.br/5Ao0I8GJRP",
+    "esgotado": false
   },
   {
     "id": "30315474",
@@ -1101,7 +1192,8 @@
     "categoria": "tech",
     "badge": null,
     "imagem": "sg-11134201-7renx-m8c8ne7qdez9a8",
-    "link": "https://s.shopee.com.br/2LTouvR6B3"
+    "link": "https://s.shopee.com.br/2LTouvR6B3",
+    "esgotado": false
   },
   {
     "id": "30315478",
@@ -1113,19 +1205,21 @@
     "categoria": "casa",
     "badge": null,
     "imagem": "br-11134207-7r98o-lu9x5uvs3es4f4",
-    "link": "https://s.shopee.com.br/8ARbre4tLF"
+    "link": "https://s.shopee.com.br/8ARbre4tLF",
+    "esgotado": false
   },
   {
     "id": "30315480",
     "nome": "Cozedor Elétrico Multifuncional De Ovo Milho A Vapor De Leite Rápido De Tripla Camada Coze",
     "preco": 32.99,
     "preco_original": 65.0,
-    "vendidos": "10mil+ Vendido(s)",
+    "vendidos": "20mil+ Vendido(s)",
     "desconto": "49",
     "categoria": "cozinha",
     "badge": null,
     "imagem": "br-11134207-81z1k-mg6jrghw8s1sbe",
-    "link": "https://s.shopee.com.br/8V4SGG3cfL"
+    "link": "https://s.shopee.com.br/8V4SGG3cfL",
+    "esgotado": false
   },
   {
     "id": "30315481",
@@ -1137,7 +1231,8 @@
     "categoria": "cozinha",
     "badge": null,
     "imagem": "sg-11134201-7rd4q-lvkgz6kjwgt9b0",
-    "link": "https://s.shopee.com.br/8fNsSZ2zKO"
+    "link": "https://s.shopee.com.br/8fNsSZ2zKO",
+    "esgotado": false
   },
   {
     "id": "30315483",
@@ -1149,7 +1244,8 @@
     "categoria": "tech",
     "badge": null,
     "imagem": "sg-11134201-7rfew-m9fmbg9x5avtfc",
-    "link": "https://s.shopee.com.br/900irB1ieU"
+    "link": "https://s.shopee.com.br/900irB1ieU",
+    "esgotado": false
   },
   {
     "id": "30315484",
@@ -1161,7 +1257,8 @@
     "categoria": "tech",
     "badge": null,
     "imagem": "sg-11134201-7rccc-lt6unadbwu8c79",
-    "link": "https://s.shopee.com.br/9AK93U15JX"
+    "link": "https://s.shopee.com.br/9AK93U15JX",
+    "esgotado": false
   },
   {
     "id": "30315488",
@@ -1173,7 +1270,8 @@
     "categoria": "casa",
     "badge": null,
     "imagem": "sg-11134201-22100-ixu9jaucg4iv2e",
-    "link": "https://s.shopee.com.br/9pZpqhyXxj"
+    "link": "https://s.shopee.com.br/9pZpqhyXxj",
+    "esgotado": false
   },
   {
     "id": "30315492",
@@ -1185,7 +1283,8 @@
     "categoria": "moda",
     "badge": null,
     "imagem": "1e0f3e9d6a46f8dfa23002f81a1fd8be",
-    "link": "https://s.shopee.com.br/AUpWdvw0bv"
+    "link": "https://s.shopee.com.br/AUpWdvw0bv",
+    "esgotado": false
   },
   {
     "id": "30315495",
@@ -1197,7 +1296,8 @@
     "categoria": "casa",
     "badge": null,
     "imagem": "sg-11134201-7rd56-luqb05rdtsx1a9",
-    "link": "https://s.shopee.com.br/5fkGt3EPQ2"
+    "link": "https://s.shopee.com.br/5fkGt3EPQ2",
+    "esgotado": false
   },
   {
     "id": "30315498",
@@ -1209,7 +1309,8 @@
     "categoria": "casa",
     "badge": null,
     "imagem": "b7a37b977060d524a022dbf6aa32a1dc",
-    "link": "https://s.shopee.com.br/6AgXTyCVPB"
+    "link": "https://s.shopee.com.br/6AgXTyCVPB",
+    "esgotado": false
   },
   {
     "id": "30315500",
@@ -1221,7 +1322,8 @@
     "categoria": "casa",
     "badge": null,
     "imagem": "br-11134207-81ztc-mivl7lqhrjepb3",
-    "link": "https://s.shopee.com.br/6VJNsaBEjH"
+    "link": "https://s.shopee.com.br/6VJNsaBEjH",
+    "esgotado": false
   },
   {
     "id": "30315504",
@@ -1233,7 +1335,8 @@
     "categoria": "casa",
     "badge": null,
     "imagem": "sg-11134201-7qvfp-lg6n2v2jtyt08d",
-    "link": "https://s.shopee.com.br/7AZ4fo8hNT"
+    "link": "https://s.shopee.com.br/7AZ4fo8hNT",
+    "esgotado": false
   },
   {
     "id": "30315506",
@@ -1245,7 +1348,8 @@
     "categoria": "moda",
     "badge": null,
     "imagem": "br-11134207-81z1k-mgco2t9qhog0e2",
-    "link": "https://s.shopee.com.br/7VBv4Q7QhZ"
+    "link": "https://s.shopee.com.br/7VBv4Q7QhZ",
+    "esgotado": false
   },
   {
     "id": "30315507",
@@ -1257,7 +1361,8 @@
     "categoria": "moda",
     "badge": null,
     "imagem": "9454f18bf791b1845c7d6ffab7d4a4a9",
-    "link": "https://s.shopee.com.br/7fVLGj6nMc"
+    "link": "https://s.shopee.com.br/7fVLGj6nMc",
+    "esgotado": false
   },
   {
     "id": "30315508",
@@ -1269,7 +1374,8 @@
     "categoria": "moda",
     "badge": null,
     "imagem": "br-11134207-7r98o-mbo8zhosr0ih2d",
-    "link": "https://s.shopee.com.br/7polT26A1f"
+    "link": "https://s.shopee.com.br/7polT26A1f",
+    "esgotado": false
   },
   {
     "id": "30315509",
@@ -1281,7 +1387,8 @@
     "categoria": "moda",
     "badge": null,
     "imagem": "30f85632164b30193d50a96187dd2a76",
-    "link": "https://s.shopee.com.br/2g6fJXPpVg"
+    "link": "https://s.shopee.com.br/2g6fJXPpVg",
+    "esgotado": false
   },
   {
     "id": "30315514",
@@ -1293,7 +1400,8 @@
     "categoria": "limpeza",
     "badge": null,
     "imagem": "br-11134207-81ztc-mjqhylsr7f9e14",
-    "link": "https://s.shopee.com.br/3VfmJ4Meov"
+    "link": "https://s.shopee.com.br/3VfmJ4Meov",
+    "esgotado": false
   },
   {
     "id": "30315517",
@@ -1305,7 +1413,8 @@
     "categoria": "limpeza",
     "badge": null,
     "imagem": "br-11134207-7r98o-mcw4si1j7gn557",
-    "link": "https://s.shopee.com.br/40c2tzKko4"
+    "link": "https://s.shopee.com.br/40c2tzKko4",
+    "esgotado": false
   },
   {
     "id": "30298628",
@@ -1317,7 +1426,8 @@
     "categoria": "cozinha",
     "badge": null,
     "imagem": "https://down-aka-br.img.susercontent.com/sg-11134201-82250-mhthyy5suadi16.avif",
-    "link": "https://s.shopee.com.br/8ARbQx4fQo"
+    "link": "https://s.shopee.com.br/8ARbQx4fQo",
+    "esgotado": false
   },
   {
     "id": "30298677",
@@ -1329,7 +1439,8 @@
     "categoria": "cozinha",
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/br-11134207-81z1k-mfw5ybc6slxhfa",
-    "link": "https://s.shopee.com.br/3VflsUAOR6"
+    "link": "https://s.shopee.com.br/3VflsUAOR6",
+    "esgotado": false
   },
   {
     "id": "30298505",
@@ -1341,6 +1452,20 @@
     "categoria": "cozinha",
     "badge": null,
     "imagem": "https://down-aka-br.img.susercontent.com/sg-11134201-8260a-mlz2xqup8q9w1b.avif",
-    "link": "https://s.shopee.com.br/AKW60YWVn7"
+    "link": "https://s.shopee.com.br/AKW60YWVn7",
+    "esgotado": false
+  },
+  {
+    "id": "30298558",
+    "nome": "Processador Manual de Alimentos 900 ml Triturador Grande Alho Cebola Legumes Carne",
+    "categoria": "alimentos",
+    "preco": 19.79,
+    "preco_original": 44.9,
+    "desconto": "56",
+    "vendidos": "10mil+ Vendido(s)",
+    "badge": null,
+    "imagem": "https://cf.shopee.sg/file/br-11134207-7r98o-mc22og6poihzc7",
+    "link": "https://s.shopee.com.br/4LEsrjAVNZ",
+    "esgotado": false
   }
 ]

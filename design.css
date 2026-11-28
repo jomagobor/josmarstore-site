@@ -139,3 +139,11 @@ html { scroll-behavior: smooth; }
   .hero-trust { flex-wrap: nowrap; overflow-x: auto; gap: 8px; }
   .hero-disclosure { margin-top: 12px; font-size: 12px; }
 }
+
+/* Esgotado: honestidade visual sem esconder o produto */
+.card-badge.badge-esgotado {
+  background: #3a1d1d;
+  color: #ffb4a8;
+  border: 1px solid #a8443a;
+}
+.card[data-esgotado="true"] .card-price { opacity: .75; }

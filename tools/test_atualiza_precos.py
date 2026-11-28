@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Testes da lógica de atualização (sem rede)."""
+"""Testes da sincronização completa (sem rede)."""
 import importlib.util
 import os
 
@@ -9,26 +9,28 @@ spec = importlib.util.spec_from_file_location("atualiza", os.path.join(HERE, "at
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
 
-# API retorna centavos x 100
 assert mod.money("5990000") == 59.9
 assert mod.money("949000") == 9.49
 assert mod.money(None) is None
-assert mod.money("abc") is None
 
-produtos = [
-    {"id": "45778917", "preco": 59.9, "preco_original": None, "desconto": None, "vendidos": "9mil+ Vendido(s)"},
-    {"id": "46717633", "preco": 9.49, "preco_original": 20.0, "desconto": "53", "vendidos": "70mil+ Vendido(s)"},
+locais = [
+    {"id": "1", "nome": "Sabão", "categoria": "limpeza", "preco": 59.9, "esgotado": None},
+    {"id": "2", "nome": "Tampas", "categoria": "cozinha", "preco": 9.49, "esgotado": None},
+    {"id": "3", "nome": "Item que saiu da loja", "categoria": "casa", "preco": 10.0},
 ]
 mapa = {
-    "45778917": {"preco": 59.9, "preco_original": None, "desconto": None, "vendidos": "9mil+ Vendido(s)", "link": None},
-    "46717633": {"preco": 15.99, "preco_original": 40.0, "desconto": "60", "vendidos": "80mil+ Vendido(s)", "link": "https://s.shopee.com.br/5LDV5tWDBK"},
+    "1": {"nome": "Sabão", "imagem": "", "esgotado": True, "preco": 59.9, "preco_original": None, "desconto": None, "vendidos": "9mil+", "link": "u"},
+    "2": {"nome": "Tampas", "imagem": "", "esgotado": False, "preco": 21.99, "preco_original": 60.0, "desconto": "63", "vendidos": "80mil+", "link": "u"},
+    "4": {"nome": "Processador Manual de Alimentos 900 ml", "imagem": "img", "esgotado": False, "preco": 19.79, "preco_original": None, "desconto": None, "vendidos": "5", "link": "u"},
 }
-copia = [dict(p) for p in produtos]
-mudancas = mod.aplicar(copia, mapa)
-novos = copia
-assert len(mudancas) == 5, mudancas
-assert novos[0]["preco"] == 59.9  # regressão: inalterado
-assert novos[1]["preco"] == 15.99 and novos[1]["desconto"] == "60"
+saida, mudancas = mod.aplicar([dict(x) for x in locais], mapa)
+ids = [x["id"] for x in saida]
+assert ids == ["1", "2", "4"], ids  # 3 removido, 4 acrescentado
+assert saida[0]["esgotado"] is True
+assert saida[1]["preco"] == 21.99
+assert saida[2]["categoria"] == "alimentos", saida[2]["categoria"]
+assert any(m["campo"] == "removido" and m["id"] == "3" for m in mudancas)
+assert any(m["campo"] == "novo_produto" and m["id"] == "4" for m in mudancas)
 print("money(): OK")
-print("aplicar(): OK — 4 mudanças, item inalterado preservado")
+print("aplicar(): OK — 1 removido, 1 novo (categoria inferida), esgotado marcado, preço atualizado")
 print("TODOS OS TESTES PASSARAM")

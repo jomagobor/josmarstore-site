@@ -53,10 +53,10 @@ function moneyFromApi(v) {
   return Number.isFinite(n) ? Math.round(n / 1000) / 100 : null;
 }
 
-async function fetchPrecosAoVivo() {
+async function fetchCatalogoAoVivo() {
   const uuId = (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx');
   const deviceId = uuId.replace(/-/g, '').slice(0, 16).toUpperCase();
-  const mapa = new Map();
+  const itens = [];
   let offset = 0;
   for (let pagina = 0; pagina < 5; pagina++) {
     const body = {
@@ -83,19 +83,25 @@ async function fetchPrecosAoVivo() {
       const preco = moneyFromApi(asset?.displayPrice?.price);
       if (preco == null) continue;
       const desc = ip.discount != null && String(ip.discount) !== '0' ? String(ip.discount) : null;
-      mapa.set(String(item.linkId), {
+      itens.push({
+        id: String(item.linkId),
+        itemId: String((card.itemData || {}).itemid || ''),
+        nome: (asset.name || item.linkName || '').trim(),
+        imagem: asset.image || item.image || '',
+        link: item.link || '',
         preco,
         preco_original: desc ? moneyFromApi(ip.originalPrice) : null,
         desconto: desc,
         vendidos: asset?.soldCount?.text || null,
-        link: item.link || null,
+        esgotado: (asset.itemCardMask || {}).maskText === 'Esgotado' || card.isSoldOut === true,
+        badge: (asset.itemCardMask || {}).maskText === 'Esgotado' ? 'Esgotado' : null,
       });
     }
     const mais = sl.pagination?.hasMore;
     if (!mais) break;
     offset += 50;
   }
-  return mapa;
+  return itens;
 }
 
 
@@ -131,6 +137,20 @@ function atualizarPrecosNoDOM() {
   });
 }
 
+
+function atualizarDestaque() {
+  const p = produtos.find(x => !x.esgotado && x.preco != null) || produtos[0];
+  if (!p) return;
+  const img = document.querySelector('.hero-card-img img');
+  if (img) { img.src = p.imagem || img.src; img.alt = p.nome || img.alt; }
+  const titulo = document.querySelector('.hero-card-body h3');
+  if (titulo) titulo.textContent = p.nome;
+  const preco = document.querySelector('.hero-card-body .price');
+  if (preco && p.preco != null) preco.textContent = 'R$ ' + fmtPrice(p.preco);
+  const card = document.querySelector('.hero-card');
+  if (card) card.dataset.id = String(p.id);
+}
+
 function agendarAtualizacao(motivo) {
   if (document.visibilityState === 'hidden') return;
   clearTimeout(timerDebounce);
@@ -162,30 +182,55 @@ function instalarGatilhos() {
   setInterval(() => agendarAtualizacao('polling'), 60000);
 }
 
+
+/* Categoria para produto novo: a API não expõe categoria, então usamos regras
+   por nome. Item conhecido mantém a categoria já cadastrada em products.json. */
+const REGRAS_CATEGORIA = [
+  ['cozinha', /panel|panela|faca|descasc|liquidific|air.?fryer|tigela|prato|talher|garrafa|copo|filtro de barro|chaleira|organizador de cabos/i],
+  ['limpeza', /sab[aã]o|detergente|limp|escova|balde|pano|lixívia|água sanitária|cloro/i],
+  ['alimentos', /farinha|castanha|leite de coco|óleo de coco|chia|quinoa|gergelim|aveia|gelatina|chá |açúcar|café|tempero|alimento|triturador|processador/i],
+  ['tech', /fone|bluetooth|cabo|carregador|power.?bank|smart|celular|monitor|teclado|mouse|led|luminária|sensor|bateria/i],
+  ['moda', /sandália|tamanco|calça|camisa|vestido|botina|coturno|bota|blusa|chinelo|meia|bian|top |calcinha|boxer|sapatilha|tênis/i],
+  ['banho-e-cama', /lençol|almofada|toalha|colchão|manta|coberta|cama|travesseiro|banho|shampoo|condicionador/i],
+  ['casa', /casa|decora|vaso|tapete|ventilador|guarda.?chuva|móvel|mesa|cadeira|estante|luminária de mesa|capa/i],
+];
+function inferirCategoria(nome) {
+  for (const [cat, re] of REGRAS_CATEGORIA) if (re.test(nome || '')) return cat;
+  return 'casa';
+}
+
 async function aplicarPrecosAoVivo() {
   const el = document.getElementById('atualizado');
   try {
-    const mapa = await fetchPrecosAoVivo();
-    let n = 0;
-    for (const p of produtos) {
-      const v = mapa.get(String(p.id));
-      if (!v) continue;
-      p.preco = v.preco;
-      p.preco_original = v.preco_original;
-      p.desconto = v.desconto;
-      if (v.vendidos) p.vendidos = v.vendidos;
-      if (v.link) p.link = v.link;
-      n++;
-    }
-    if (n) {
+    const lista = await fetchCatalogoAoVivo();
+    if (!lista.length) return; // falha silenciosa nunca apaga o catálogo
+    const anterior = { ...produtos.reduce((m, p) => (m[String(p.id)] = p, m), {}) };
+    const porId = new Map(lista.map(x => [String(x.id), x]));
+    const novosIds = lista.filter(x => !anterior[String(x.id)]).map(x => String(x.id));
+    const idsRemovidos = produtos.filter(p => !porId.has(String(p.id))).map(p => String(p.id));
+    const mudouEstrutura = novosIds.length > 0 || idsRemovidos.length > 0;
+
+    produtos = lista.map(x => {
+      const antigo = anterior[String(x.id)];
+      const categoria = antigo?.categoria || inferirCategoria(x.nome);
+      return { ...x, categoria, badge: x.esgotado ? 'Esgotado' : (antigo?.badge || null) };
+    });
+
+    if (mudouEstrutura) {
+      render();
+      renderCats();
+    } else {
       atualizarPrecosNoDOM();
-      const agora = new Date();
-      ultimaConsulta = Date.now();
-      if (el) {
-        el.textContent = `Preço real Shopee · ${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
-        el.dateTime = agora.toISOString();
-      }
     }
+    atualizarDestaque();
+    const agora = new Date();
+    ultimaConsulta = Date.now();
+    if (el) {
+      el.textContent = `Loja sincronizada · ${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })} · ${produtos.length} ofertas`;
+      el.dateTime = agora.toISOString();
+    }
+    if (novosIds.length) console.info('[catalogo] novos:', novosIds.join(','));
+    if (idsRemovidos.length) console.info('[catalogo] removidos:', idsRemovidos.join(','));
   } catch (err) {
     console.warn('Preço ao vivo indisponível; usando snapshot verificado:', err.message);
     if (el) el.textContent = 'Preço verificado em ' + (el.dateTime || '18/11/2026').slice(0, 10);
@@ -214,7 +259,7 @@ const escapeAttr = (s) => escapeHTML(s).replace(/"/g, '&quot;');
 function renderCard(p, i = 0) {
   const price = p.preco != null ? p.preco : null;
   const dis = (p.desconto && String(p.desconto) !== '0') ? p.desconto : null;
-  const discBlock = dis ? `<span class="card-badge">-${dis}%</span>` : '';
+  const discBlock = p.esgotado ? '<span class="card-badge badge-esgotado">Esgotado</span>' : (dis ? `<span class="card-badge">-${dis}%</span>` : '');
   const priceBlock = price != null
     ? `<span class="card-price">R$ <span class="num">${fmtPrice(price)}</span></span>${p.preco_original ? `<span class="card-old">R$ ${fmtPrice(p.preco_original)}</span>` : ''}`
     : '';
@@ -226,7 +271,7 @@ function renderCard(p, i = 0) {
         <h3 class="card-title">${escapeHTML(p.nome)}</h3>
         <div class="card-meta">${sold}<span>Shopee</span></div>
         <div class="card-price-row">${priceBlock}</div>
-        <span class="card-cta">Ver oferta</span>
+        <span class="card-cta">${p.esgotado ? 'Ver na Shopee' : 'Ver oferta'}</span>
       </div>
     </a>`;
 }
@@ -318,5 +363,10 @@ document.querySelectorAll('.copy-btn').forEach(btn => {
 });
 
 instalarGatilhos();
-loadMeta();
-loadData();
+// Boot serializado: meta -> catálogo -> preço ao vivo. Sem isso, loadMeta()
+// sobrescrevia o timestamp "Preço real Shopee · HH:MM" com a data do snapshot.
+(async function boot() {
+  await loadMeta();
+  await loadData();
+  await aplicarPrecosAoVivo();
+})();

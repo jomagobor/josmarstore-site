@@ -18,6 +18,7 @@ falhar, encerra com erro e não escreve nada.
 import argparse
 import json
 import os
+import re
 import sys
 import urllib.request
 import uuid
@@ -73,7 +74,13 @@ def buscar_todos():
                 continue
             desc = ip.get("discount")
             desconto = str(desc) if desc not in (None, 0, "0") else None
+            card_obj = x.get("itemCard") or {}
+            asset = card_obj.get("itemCardDisplayedAsset") or {}
+            esgotado = (asset.get("itemCardMask") or {}).get("maskText") == "Esgotado" or card_obj.get("isSoldOut") is True
             mapa[str(x["linkId"])] = {
+                "nome": (asset.get("name") or x.get("linkName") or "").strip(),
+                "imagem": asset.get("image") or x.get("image") or "",
+                "esgotado": esgotado,
                 "preco": preco,
                 "preco_original": money(ip.get("originalPrice")) if desconto else None,
                 "desconto": desconto,
@@ -86,17 +93,64 @@ def buscar_todos():
     return mapa
 
 
+REGRAS_CATEGORIA = [
+    ("cozinha", r"panel|panela|faca|descasc|liquidific|air.?fryer|tigela|prato|talher|garrafa|copo|filtro de barro|chaleira|organizador de cabos"),
+    ("limpeza", r"sab[aã]o|detergente|limp|escova|balde|pano|lixívia|sanitária|cloro"),
+    ("alimentos", r"farinha|castanha|leite de coco|óleo de coco|chia|quinoa|gergelim|aveia|gelatina|chá |açúcar|café|tempero|alimento|triturador|processador"),
+    ("tech", r"fone|bluetooth|cabo|carregador|power.?bank|smart|celular|monitor|teclado|mouse|led|luminária|sensor|bateria"),
+    ("moda", r"sandália|tamanco|calça|camisa|vestido|botina|coturno|bota|blusa|chinelo|meia|bian|top |calcinha|boxer|sapatilha|tênis"),
+    ("banho-e-cama", r"lençol|almofada|toalha|colchão|manta|coberta|cama|travesseiro|banho|shampoo|condicionador"),
+    ("casa", r"casa|decora|vaso|tapete|ventilador|guarda.?chuva|móvel|mesa|cadeira|estante|capa"),
+]
+
+def inferir_categoria(nome):
+    for cat, padrao in REGRAS_CATEGORIA:
+        if re.search(padrao, nome or "", re.I):
+            return cat
+    return "casa"
+
 def aplicar(produtos, mapa):
+    """Espelha a loja: atualiza, acrescenta, remove e marca esgotados."""
+    anterior = {str(p["id"]): p for p in produtos}
     mudancas = []
-    for p in produtos:
-        v = mapa.get(str(p.get("id")))
-        if not v:
+    saida = []
+    for lid, antigo in anterior.items():
+        v = mapa.get(lid)
+        if v is None:
+            mudancas.append({"id": lid, "campo": "removido", "de": antigo.get("nome"), "para": None})
             continue
+        p = dict(antigo)
         for campo, novo in v.items():
-            if novo is not None and p.get(campo) != novo:
-                mudancas.append({"id": p["id"], "campo": campo, "de": p.get(campo), "para": novo})
+            if novo is None or campo == "nome":
+                continue
+            if campo in ("imagem", "esgotado") and p.get(campo) == novo:
+                continue
+            if p.get(campo) != novo:
+                mudancas.append({"id": lid, "campo": campo, "de": p.get(campo), "para": novo})
                 p[campo] = novo
-    return mudancas
+        if v.get("nome") and v["nome"] != p.get("nome"):
+            mudancas.append({"id": lid, "campo": "nome", "de": p.get("nome"), "para": v["nome"]})
+            p["nome"] = v["nome"]
+        saida.append(p)
+    for lid, v in mapa.items():
+        if lid in anterior:
+            continue
+        novo = {
+            "id": lid,
+            "nome": v.get("nome") or "Produto da loja",
+            "categoria": inferir_categoria(v.get("nome", "")),
+            "preco": v.get("preco"),
+            "preco_original": v.get("preco_original"),
+            "desconto": v.get("desconto"),
+            "vendidos": v.get("vendidos"),
+            "badge": "Esgotado" if v.get("esgotado") else None,
+            "imagem": v.get("imagem", ""),
+            "link": v.get("link", ""),
+            "esgotado": v.get("esgotado", False),
+        }
+        saida.append(novo)
+        mudancas.append({"id": lid, "campo": "novo_produto", "de": None, "para": novo["nome"][:60]})
+    return saida, mudancas
 
 
 def run(dry=False):
@@ -107,8 +161,8 @@ def run(dry=False):
     print(f"Itens na storefront oficial: {len(mapa)}")
     if not mapa:
         raise RuntimeError("API retornou zero itens — nada foi alterado")
-    mudancas = aplicar(produtos, mapa)
-    print(f"Mudanças: {len(mudancas)}")
+    produtos, mudancas = aplicar(produtos, mapa)
+    print(f"Catálogo final: {len(produtos)} produtos | Mudanças: {len(mudancas)}")
     for m in mudancas[:15]:
         print(f"  {m['id']} {m['campo']}: {m['de']!r} -> {m['para']!r}")
     if dry:

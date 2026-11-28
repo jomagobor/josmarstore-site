@@ -18,7 +18,7 @@ Curadoria de **112 ofertas reais** da loja JosmarStore, com preço verificado na
 | `tokens.css` | Sistema de tokens: navy/ouro amostrados da logomarca real |
 | `design.css` | Camada de design do redesign (filete dourado, grid, responsivo, reduced-motion) |
 | `app.js` | Busca, filtros e render; **atualiza preços ao vivo** da API da storefront |
-| `products.json` | Catálogo base (112 produtos). **Preços são sobrescritos ao vivo** pela API da storefront |
+| `products.json` | Snapshot do catálogo (113 produtos). **Preços, inclusões, remoções e esgotados são sincronizados ao vivo** pela API da storefront |
 | `meta.json` | Data real da última verificação de preços |
 | `assets/josmar-logo.jpg` | Logomarca original — âncora da identidade |
 | `tools/atualiza_precos.py` | Atualizador de preços via CDP da Shopee |
