@@ -10,6 +10,7 @@ const els = {
   categoriasGrid: document.getElementById('categoriasGrid'),
   busca:       document.getElementById('busca'),
   shelves:     document.getElementById('shelves'),
+  escolhas:    document.getElementById('escolhas'),
 };
 
 let produtos = [];
@@ -37,6 +38,7 @@ async function loadData() {
   }
   render();
   renderCats();
+  renderEscolhas();
 }
 
 
@@ -235,6 +237,7 @@ async function aplicarPrecosAoVivo() {
     if (mudouEstrutura) {
       render();
       renderCats();
+      renderEscolhas();
     } else {
       atualizarPrecosNoDOM();
     }
@@ -279,7 +282,7 @@ async function loadMeta() {
 const escapeHTML = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const escapeAttr = (s) => escapeHTML(s).replace(/"/g, '&quot;');
 
-function renderCard(p, i = 0) {
+function renderCard(p, i = 0, criterio = null) {
   const price = p.preco != null ? p.preco : null;
   const dis = (p.desconto && String(p.desconto) !== '0') ? p.desconto : null;
   const discBlock = p.esgotado ? '<span class="card-badge badge-esgotado">Esgotado</span>' : (dis ? `<span class="card-badge">-${dis}%</span>` : '');
@@ -292,8 +295,8 @@ function renderCard(p, i = 0) {
     : '';
   const sold = p.vendidos ? `<span class="sold-bar"><strong>${escapeHTML(p.vendidos.replace('Vendido(s)','vend.'))}</strong></span>` : '';
   return `
-    <a class="card fadeup" data-id="${escapeAttr(String(p.id))}" href="${escapeAttr(p.link)}" rel="noopener sponsored nofollow" target="_blank" aria-label="${escapeAttr(p.nome)} — abrir na Shopee">
-      <div class="card-img">${discBlock}<img src="${escapeAttr(p.imagem)}" alt="${escapeAttr(p.nome)}" ${i === 0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} onerror="this.onerror=null;this.src='placeholder.svg'" /></div>
+    <a class="card fadeup" data-id="${escapeAttr(String(p.id))}" href="${escapeAttr(p.link)}" rel="noopener sponsored nofollow" target="_blank">
+      <div class="card-img">${criterio ? `<span class="curadoria-badge">${escapeHTML(criterio)}</span>` : ''}${discBlock}<img src="${escapeAttr(p.imagem)}" alt="${escapeAttr(p.nome)}" ${i === 0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} onerror="this.onerror=null;this.src='placeholder.svg'" /></div>
       <div class="card-body">
         <h3 class="card-title">${escapeHTML(p.nome)}</h3>
         <div class="card-meta">${sold}<span>Shopee</span></div>
@@ -301,7 +304,7 @@ function renderCard(p, i = 0) {
         <span class="card-disclosure">Publicidade · comissão Shopee, sem custo extra</span>
         <span class="card-cta">${p.esgotado ? 'Ver na Shopee' : 'Ver oferta'}</span>
       </div>
-    </a>`;
+    </a>${criterio ? `<details class="porque"><summary>Por que selecionamos</summary><p>${escapeHTML(motivoCuradoria(p, criterio))}</p></details>` : ''}`;
 }
 
 function applyFilters(source) {
@@ -316,8 +319,8 @@ function applyFilters(source) {
 
 function render() {
   const filtered = applyFilters(produtos);
-  if (els.grid) els.grid.innerHTML = filtered.slice(0, 12).map(renderCard).join('');
-  if (els.gridAll) els.gridAll.innerHTML = filtered.map(renderCard).join('');
+  if (els.grid) els.grid.innerHTML = filtered.slice(0, 12).map((p, i) => renderCard(p, i)).join('');
+  if (els.gridAll) els.gridAll.innerHTML = filtered.map((p, i) => renderCard(p, i)).join('');
   if (els.contador) els.contador.textContent = `${filtered.length} ${filtered.length === 1 ? 'oferta' : 'ofertas'} — preço real Shopee`;
 }
 
@@ -357,6 +360,70 @@ function verTodasCategoria(cat) {
   }
 }
 
+
+/* ---------- Curadoria explícita (critérios objetivos, nada pago) ----------
+   Os 12 destaques são escolhidos por regras declaradas sobre os dados reais:
+   maior desconto, mais vendidos e menor preço. Nenhum produto é promovido
+   por comissão e nenhum dado é inventado.
+--------------------------------------------------------------------------- */
+function vendidosNum(p) {
+  const s = String(p.vendidos || '').toLowerCase();
+  const m = s.match(/([\d.,]+)\s*mil/i);
+  if (m) return parseFloat(m[1].replace(',', '.')) * 1000;
+  const n = s.match(/([\d.,]+)/);
+  return n ? (parseFloat(n[1].replace(',', '.')) || 0) : 0;
+}
+
+function motivoCuradoria(p, criterio) {
+  const partes = [];
+  if (p.desconto && String(p.desconto) !== '0') partes.push(`desconto de ${p.desconto}% informado pela loja`);
+  if (p.vendidos) partes.push(`${p.vendidos.toLowerCase().replace('vendido(s)', 'vendas')} informadas na Shopee`);
+  if (p.preco != null) partes.push(`preço de R$ ${fmtPrice(p.preco)} conferido nesta visita`);
+  partes.push(`categoria ${p.categoria || 'geral'}`);
+  return `Selecionado por ${criterio.toLowerCase()}: ${partes.join('; ')}.`;
+}
+
+function selecionarEscolhas() {
+  const cand = produtos.filter(p => !p.esgotado && p.preco != null);
+  const selecionados = [];
+  const usados = new Set();
+  const grupos = [
+    ['Maior desconto', [...cand].sort((x, y) => Number(y.desconto || 0) - Number(x.desconto || 0))],
+    ['Mais vendidos', [...cand].sort((x, y) => vendidosNum(y) - vendidosNum(x))],
+    ['Melhor preço', [...cand].sort((x, y) => Number(x.preco) - Number(y.preco))],
+  ];
+  for (const [criterio, lista] of grupos) {
+    let n = 0;
+    for (const p of lista) {
+      const id = String(p.id);
+      if (usados.has(id)) continue;
+      usados.add(id);
+      selecionados.push({ p, criterio });
+      n++;
+      if (n === 4) break;
+    }
+  }
+  return selecionados;
+}
+
+function renderEscolhas() {
+  if (!els.escolhas) return;
+  const lista = selecionarEscolhas();
+  els.escolhas.innerHTML = `
+    <section class="section curadoria" aria-labelledby="h-escolhas">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="h-escolhas">12 escolhas do editor</h2>
+            <p class="muted">Critério declarado: maior desconto, mais vendidos e menor preço. Sem pagamento por destaque.</p>
+          </div>
+          <a class="btn-link-text" href="#todos">Ver todas as ${produtos.length} ofertas</a>
+        </div>
+        <div class="grid curadoria-grid">${lista.map((x, i) => renderCard(x.p, i, x.criterio)).join('')}</div>
+      </div>
+    </section>`;
+}
+
 function renderCats() {
   const counts = {};
   for (const c of CATEGORIAS) {
@@ -381,18 +448,20 @@ function renderCats() {
 
   // Uma dobra por categoria com até 6 destaques objetivos (desconto x vendidos).
   if (els.shelves) {
-    els.shelves.innerHTML = CATEGORIAS.filter(c => c.id !== 'all' && counts[c.id] > 0).map(c => {
+    const catsComOfertas = CATEGORIAS.filter(c => c.id !== 'all' && counts[c.id] > 0);
+    els.shelves.innerHTML = catsComOfertas.map((c, idx) => {
+      const numero = String(idx + 1).padStart(2, '0');
       const destaques = produtos
         .filter(p => p.categoria === c.id && !p.esgotado)
         .sort((x, y) => scoreDestaque(y) - scoreDestaque(x))
         .slice(0, 6);
-      const cards = destaques.map(renderCard).join('');
+      const cards = destaques.map((p, i) => renderCard(p, i)).join('');
       return `
-      <section class="section shelf" id="shelf-${escapeAttr(c.id)}" aria-labelledby="h-shelf-${escapeAttr(c.id)}">
+      <section class="section shelf ${idx === 0 ? 'shelf-capa' : ''}" id="shelf-${escapeAttr(c.id)}" aria-labelledby="h-shelf-${escapeAttr(c.id)}">
         <div class="container">
           <div class="section-head shelf-head">
             <div>
-              <h2 id="h-shelf-${escapeAttr(c.id)}">${escapeHTML(c.label)}</h2>
+              <h2 id="h-shelf-${escapeAttr(c.id)}"><span class="shelf-num">${numero}</span> ${escapeHTML(c.label)}</h2>
               <p class="muted">${counts[c.id]} ofertas · seleção com desconto real</p>
             </div>
             <button class="btn-link-text shelf-link" type="button" data-cat="${escapeAttr(c.id)}">Ver todas as ${counts[c.id]} ofertas →</button>

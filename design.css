@@ -221,3 +221,38 @@ html { scroll-behavior: smooth; }
   .hero-proof-item strong { font-size: 1.1rem; }
   .hero-proof-item span { font-size: 10px; }
 }
+
+/* ---- Fase B: curadoria visível e índice editorial ---- */
+.curadoria { border-top: 1px solid var(--color-gold-edge); }
+.curadoria-grid { align-items: start; }
+.curadoria-badge {
+  position: absolute; left: 10px; bottom: 10px; z-index: 3;
+  background: var(--brand-navy-deep); color: var(--brand-gold);
+  border: 1px solid var(--color-gold-edge); border-radius: 6px;
+  padding: 5px 8px; font-size: 11px; font-weight: 600; line-height: 1.1;
+}
+.porque {
+  margin-top: 6px; border-top: 1px solid var(--color-rule);
+  padding-top: 6px; font-size: 12px; color: var(--color-ink-2);
+}
+.porque summary {
+  cursor: pointer; color: var(--brand-gold); font-weight: 600;
+  list-style: none; min-height: 24px;
+}
+.porque summary::-webkit-details-marker { display: none; }
+.porque summary::before { content: "+ "; font-weight: 700; }
+.porque[open] summary::before { content: "− "; }
+.porque p { margin: 6px 0 0; line-height: 1.45; }
+.shelf-num {
+  display: inline-block; margin-right: 8px; color: var(--brand-gold);
+  font-family: var(--font-mono, monospace); font-size: .62em; font-weight: 600;
+  vertical-align: middle; letter-spacing: .04em;
+}
+.shelf-capa {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--brand-navy) 26%, transparent), transparent 60%);
+  border-top: 2px solid var(--brand-gold);
+}
+.shelf-capa .shelf-num { font-size: .72em; }
+@media (prefers-reduced-motion: reduce) {
+  .porque summary { min-height: 24px; }
+}
