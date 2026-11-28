@@ -11,11 +11,15 @@ const els = {
   busca:       document.getElementById('busca'),
   shelves:     document.getElementById('shelves'),
   escolhas:    document.getElementById('escolhas'),
+  comparador:  document.getElementById('comparador'),
 };
 
 let produtos = [];
 let currentCat = 'all';
 let currentQuery = '';
+let currentFaixa = 'all';
+let modoLista = false;
+const comparados = new Set();
 
 function flatten(arr) {
   const out = [];
@@ -294,8 +298,10 @@ function renderCard(p, i = 0, criterio = null) {
       + (economia != null ? `<span class="card-save">Economize R$ ${fmtPrice(economia)}</span>` : '')
     : '';
   const sold = p.vendidos ? `<span class="sold-bar"><strong>${escapeHTML(p.vendidos.replace('Vendido(s)','vend.'))}</strong></span>` : '';
-  return `
-    <a class="card fadeup" data-id="${escapeAttr(String(p.id))}" href="${escapeAttr(p.link)}" rel="noopener sponsored nofollow" target="_blank">
+  const id = escapeAttr(String(p.id));
+  const btn = `<button class="compare-btn" type="button" data-id="${id}" aria-pressed="${comparados.has(String(p.id)) ? 'true' : 'false'}">${comparados.has(String(p.id)) ? 'Remover' : 'Comparar'}</button>`;
+  return `<article class="card-wrap" data-id="${id}">
+    <a class="card fadeup" data-id="${id}" href="${escapeAttr(p.link)}" rel="noopener sponsored nofollow" target="_blank">
       <div class="card-img">${criterio ? `<span class="curadoria-badge">${escapeHTML(criterio)}</span>` : ''}${discBlock}<img src="${escapeAttr(p.imagem)}" alt="${escapeAttr(p.nome)}" ${i === 0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} onerror="this.onerror=null;this.src='placeholder.svg'" /></div>
       <div class="card-body">
         <h3 class="card-title">${escapeHTML(p.nome)}</h3>
@@ -304,7 +310,7 @@ function renderCard(p, i = 0, criterio = null) {
         <span class="card-disclosure">Publicidade · comissão Shopee, sem custo extra</span>
         <span class="card-cta">${p.esgotado ? 'Ver na Shopee' : 'Ver oferta'}</span>
       </div>
-    </a>${criterio ? `<details class="porque"><summary>Por que selecionamos</summary><p>${escapeHTML(motivoCuradoria(p, criterio))}</p></details>` : ''}`;
+    </a>${btn}${criterio ? `<details class="porque"><summary>Por que selecionamos</summary><p>${escapeHTML(motivoCuradoria(p, criterio))}</p></details>` : ''}</article>`;
 }
 
 function applyFilters(source) {
@@ -314,13 +320,102 @@ function applyFilters(source) {
     const q = currentQuery.toLowerCase();
     arr = arr.filter(p => p.nome.toLowerCase().includes(q) || (p.categoria||'').toLowerCase().includes(q) || String(p.badge||'').toLowerCase().includes(q));
   }
+  if (currentFaixa !== 'all') {
+    arr = arr.filter(p => {
+      const v = Number(p.preco);
+      if (!Number.isFinite(v)) return false;
+      if (currentFaixa === 'ate50') return v < 50;
+      if (currentFaixa === '50a150') return v >= 50 && v <= 150;
+      return v > 150;
+    });
+  }
   return arr;
+}
+
+
+/* ---------- Ferramentas de decisão (faixa, lista, comparador) ---------- */
+function renderLinha(p) {
+  const id = escapeAttr(String(p.id));
+  const desc = p.desconto && String(p.desconto) !== '0' ? `-${p.desconto}%` : '';
+  const orig = p.preco_original != null ? `de R$ ${fmtPrice(p.preco_original)}` : '';
+  const vend = p.vendidos ? escapeHTML(String(p.vendidos).replace('Vendido(s)', 'vend.')) : '';
+  return `<article class="lista-item" data-id="${id}">
+    <a href="${escapeAttr(p.link)}" rel="noopener sponsored nofollow" target="_blank" class="lista-link">
+      <span class="lista-nome">${escapeHTML(p.nome)}</span>
+      <span class="lista-preco">R$ <span class="num">${p.preco != null ? fmtPrice(p.preco) : ''}</span></span>
+      <span class="lista-orig">${orig} ${desc}</span>
+      <span class="lista-meta">${vend} · ${escapeHTML(p.categoria || '')}</span>
+      <span class="card-disclosure">Publicidade · comissão Shopee, sem custo extra</span>
+    </a>
+    <button class="compare-btn" type="button" data-id="${id}" aria-pressed="${comparados.has(String(p.id)) ? 'true' : 'false'}">${comparados.has(String(p.id)) ? 'Remover' : 'Comparar'}</button>
+  </article>`;
+}
+
+function renderComparador() {
+  const el = els.comparador;
+  if (!el) return;
+  if (comparados.size === 0) { el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  const itens = [...comparados].map(id => produtos.find(p => String(p.id) === id)).filter(Boolean).slice(0, 4);
+  const linha = (label, fn) => `<div class="cmp-linha"><span>${label}</span>${itens.map(p => `<strong>${fn(p)}</strong>`).join('')}</div>`;
+  el.innerHTML = `<div class="cmp-head">
+      <h2>Comparar ofertas (${itens.length}/4)</h2>
+      <button class="cmp-fechar" type="button" aria-label="Fechar comparador">×</button>
+    </div>
+    <div class="cmp-scroll">
+      <div class="cmp-linha cmp-nomes"><span>Produto</span>${itens.map(p => `<strong>${escapeHTML(p.nome.slice(0, 52))}</strong>`).join('')}</div>
+      ${linha('Preço', p => p.preco != null ? 'R$ ' + fmtPrice(p.preco) : '—')}
+      ${linha('De', p => p.preco_original != null ? 'R$ ' + fmtPrice(p.preco_original) : '—')}
+      ${linha('Desconto', p => p.desconto ? '-' + p.desconto + '%' : '—')}
+      ${linha('Vendidos', p => p.vendidos ? escapeHTML(p.vendidos) : '—')}
+      ${linha('Categoria', p => escapeHTML(p.categoria || '—'))}
+      <div class="cmp-linha"><span>Link</span>${itens.map(p => `<a href="${escapeAttr(p.link)}" rel="noopener sponsored nofollow" target="_blank">Ver oferta ↗</a>`).join('')}</div>
+    </div>`;
+  el.querySelector('.cmp-fechar')?.addEventListener('click', () => { comparados.clear(); renderComparador(); document.querySelectorAll('.compare-btn').forEach(b => { b.setAttribute('aria-pressed', 'false'); b.textContent = 'Comparar'; }); });
+}
+
+function alternarComparacao(id) {
+  const key = String(id);
+  if (comparados.has(key)) comparados.delete(key);
+  else { if (comparados.size >= 4) comparados.delete([...comparados][0]); comparados.add(key); }
+  document.querySelectorAll(`.compare-btn[data-id="${CSS.escape(key)}"]`).forEach(b => {
+    const ativo = comparados.has(key);
+    b.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+    b.textContent = ativo ? 'Remover' : 'Comparar';
+  });
+  renderComparador();
+}
+
+function instalarFaseD() {
+  document.querySelectorAll('.faixa-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentFaixa = btn.dataset.faixa;
+      document.querySelectorAll('.faixa-btn').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      render();
+    });
+  });
+  document.querySelectorAll('.modo-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      modoLista = btn.dataset.modo === 'lista';
+      document.querySelectorAll('.modo-btn').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      render();
+    });
+  });
+  document.addEventListener('click', (ev) => {
+    const btn = ev.target.closest('.compare-btn');
+    if (btn) { ev.preventDefault(); ev.stopPropagation(); alternarComparacao(btn.dataset.id); }
+  });
 }
 
 function render() {
   const filtered = applyFilters(produtos);
   if (els.grid) els.grid.innerHTML = filtered.slice(0, 12).map((p, i) => renderCard(p, i)).join('');
-  if (els.gridAll) els.gridAll.innerHTML = filtered.map((p, i) => renderCard(p, i)).join('');
+  if (els.gridAll) {
+    els.gridAll.className = modoLista ? 'lista-densa' : 'grid';
+    els.gridAll.innerHTML = modoLista ? filtered.map(renderLinha).join('') : filtered.map((p, i) => renderCard(p, i)).join('');
+  }
+  const sub = document.getElementById('todos-sub');
+  if (sub) sub.textContent = `${filtered.length} ofertas rastreadas · preço conferido nesta visita`;
   if (els.contador) els.contador.textContent = `${filtered.length} ${filtered.length === 1 ? 'oferta' : 'ofertas'} — preço real Shopee`;
 }
 
@@ -509,6 +604,7 @@ document.querySelectorAll('.copy-btn').forEach(btn => {
 });
 
 instalarGatilhos();
+instalarFaseD();
 // Boot serializado: meta -> catálogo -> preço ao vivo. Sem isso, loadMeta()
 // sobrescrevia o timestamp "Preço real Shopee · HH:MM" com a data do snapshot.
 (async function boot() {

@@ -271,3 +271,69 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   .card, .shelf-arrow, .shelf-link, .porque summary { transition-duration: 0ms !important; }
 }
+
+/* ---- Fase D: faixas, modo lista e comparador ---- */
+.catalogo-toolbar {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+  justify-content: space-between; padding-block: 10px; margin-bottom: 14px;
+  border-block: 1px solid var(--color-gold-edge);
+}
+.faixas, .modos { display: flex; flex-wrap: wrap; gap: 6px; }
+.faixa-btn, .modo-btn {
+  min-height: 44px; padding: 8px 12px; cursor: pointer;
+  background: var(--ink-surface); color: var(--color-ink-2);
+  border: 1px solid var(--color-rule); border-radius: 8px; font: inherit; font-size: 13px;
+}
+.faixa-btn[aria-pressed="true"], .modo-btn[aria-pressed="true"] {
+  background: var(--brand-gold); color: var(--color-gold-ink); border-color: var(--brand-gold); font-weight: 600;
+}
+.faixa-btn:focus-visible, .modo-btn:focus-visible, .compare-btn:focus-visible, .cmp-fechar:focus-visible {
+  outline: 3px solid var(--brand-gold); outline-offset: 2px;
+}
+.card-wrap { display: flex; flex-direction: column; min-width: 0; }
+.card-wrap .card { flex: 1 1 auto; }
+.compare-btn {
+  min-height: 40px; margin-top: 6px; cursor: pointer;
+  background: transparent; color: var(--brand-gold);
+  border: 1px solid var(--color-gold-edge); border-radius: 8px;
+  font: inherit; font-size: 12px;
+}
+.compare-btn:hover, .compare-btn[aria-pressed="true"] { background: var(--brand-gold); color: var(--color-gold-ink); }
+
+.lista-densa { display: flex; flex-direction: column; gap: 6px; }
+.lista-item {
+  display: flex; align-items: stretch; gap: 10px;
+  background: var(--ink-surface); border: 1px solid var(--color-rule);
+  border-radius: 8px; padding: 10px 12px;
+}
+.lista-link { flex: 1; display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; text-decoration: none; color: inherit; }
+.lista-nome { grid-column: 1; font-weight: 600; color: var(--color-ink); }
+.lista-preco { grid-column: 2; grid-row: 1 / 3; align-self: center; color: var(--color-shopee); font-weight: 700; font-variant-numeric: tabular-nums; }
+.lista-orig, .lista-meta { grid-column: 1; font-size: 12px; color: var(--color-muted); }
+.lista-item .card-disclosure { grid-column: 1 / -1; border-top: 0; padding-top: 0; margin-top: 2px; }
+.lista-item .compare-btn { flex: 0 0 100px; margin-top: 0; }
+
+.compare-tray {
+  position: fixed; right: 16px; bottom: 16px; z-index: 80;
+  width: min(720px, calc(100vw - 32px)); max-height: 70vh; overflow: auto;
+  background: var(--ink-surface); border: 1px solid var(--brand-gold);
+  border-radius: 12px; padding: 14px 16px;
+  box-shadow: 0 12px 40px rgb(0 0 0 / .45);
+}
+.compare-tray[hidden] { display: none; }
+.cmp-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cmp-head h2 { font-size: 1.1rem; margin: 0; }
+.cmp-fechar { min-height: 44px; width: 44px; cursor: pointer; background: transparent; color: var(--brand-gold); border: 1px solid var(--color-gold-edge); border-radius: 8px; font-size: 22px; }
+.cmp-scroll { overflow-x: auto; margin-top: 10px; }
+.cmp-linha { display: grid; grid-template-columns: 110px repeat(var(--cmp-n, 4), minmax(140px, 1fr)); gap: 10px; padding: 8px 0; border-top: 1px solid var(--color-rule); font-size: 13px; }
+.cmp-linha > span { color: var(--color-muted); font-weight: 600; }
+.cmp-linha strong { font-weight: 600; color: var(--color-ink); }
+.cmp-linha a { color: var(--brand-gold); }
+@media (max-width: 48rem) {
+  .catalogo-toolbar { align-items: flex-start; flex-direction: column; }
+  .compare-tray { right: 0; bottom: 0; width: 100vw; max-height: 80vh; border-radius: 12px 12px 0 0; }
+  .lista-link { grid-template-columns: 1fr; }
+  .lista-preco { grid-column: 1; grid-row: auto; }
+}
+
+.hero-proof-item strong .rare-accent { color: var(--on-rare); }
