@@ -132,9 +132,15 @@ function atualizarPrecosNoDOM() {
     if (!p) return;
     const preco = card.querySelector('.card-price .num');
     if (preco && p.preco != null) preco.textContent = fmtPrice(p.preco);
+    const save = card.querySelector('.card-save');
+    if (save) {
+      const dif = (p.preco_original != null && p.preco != null) ? Number(p.preco_original) - Number(p.preco) : 0;
+      if (dif > 0) { save.textContent = 'Economize R$ ' + fmtPrice(dif); save.hidden = false; }
+      else { save.hidden = true; }
+    }
     const old = card.querySelector('.card-old');
     if (old) {
-      if (p.preco_original != null) { old.textContent = 'R$ ' + fmtPrice(p.preco_original); old.hidden = false; }
+      if (p.preco_original != null) { old.textContent = 'de R$ ' + fmtPrice(p.preco_original); old.hidden = false; }
       else { old.hidden = true; }
     }
     const badge = card.querySelector('.card-badge');
@@ -238,6 +244,13 @@ async function aplicarPrecosAoVivo() {
     if (el) {
       el.textContent = `Loja sincronizada · ${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })} · ${produtos.length} ofertas`;
       el.dateTime = agora.toISOString();
+      const provaOfertas = document.getElementById('prova-ofertas');
+      if (provaOfertas) provaOfertas.textContent = String(produtos.length);
+      const provaHora = document.getElementById('prova-horario');
+      if (provaHora) provaHora.textContent = agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      const cats = new Set(produtos.map(x => x.categoria).filter(Boolean));
+      const provaCats = document.getElementById('prova-categorias');
+      if (provaCats) provaCats.textContent = String(cats.size);
     }
     if (novosIds.length) console.info('[catalogo] novos:', novosIds.join(','));
     if (idsRemovidos.length) console.info('[catalogo] removidos:', idsRemovidos.join(','));
@@ -270,8 +283,12 @@ function renderCard(p, i = 0) {
   const price = p.preco != null ? p.preco : null;
   const dis = (p.desconto && String(p.desconto) !== '0') ? p.desconto : null;
   const discBlock = p.esgotado ? '<span class="card-badge badge-esgotado">Esgotado</span>' : (dis ? `<span class="card-badge">-${dis}%</span>` : '');
+  const original = p.preco_original != null ? Number(p.preco_original) : null;
+  const economia = (original != null && price != null && original > price) ? (original - price) : null;
   const priceBlock = price != null
-    ? `<span class="card-price">R$ <span class="num">${fmtPrice(price)}</span></span>${p.preco_original ? `<span class="card-old">R$ ${fmtPrice(p.preco_original)}</span>` : ''}`
+    ? `<span class="card-price">R$ <span class="num">${fmtPrice(price)}</span></span>`
+      + (original != null ? `<span class="card-old">de R$ ${fmtPrice(original)}</span>` : '')
+      + (economia != null ? `<span class="card-save">Economize R$ ${fmtPrice(economia)}</span>` : '')
     : '';
   const sold = p.vendidos ? `<span class="sold-bar"><strong>${escapeHTML(p.vendidos.replace('Vendido(s)','vend.'))}</strong></span>` : '';
   return `
@@ -281,6 +298,7 @@ function renderCard(p, i = 0) {
         <h3 class="card-title">${escapeHTML(p.nome)}</h3>
         <div class="card-meta">${sold}<span>Shopee</span></div>
         <div class="card-price-row">${priceBlock}</div>
+        <span class="card-disclosure">Publicidade · comissão Shopee, sem custo extra</span>
         <span class="card-cta">${p.esgotado ? 'Ver na Shopee' : 'Ver oferta'}</span>
       </div>
     </a>`;
