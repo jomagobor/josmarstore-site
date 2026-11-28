@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jomagobor.github.io/josmarstore-site/sitemap.xml

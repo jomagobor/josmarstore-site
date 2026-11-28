@@ -38,6 +38,160 @@ async function loadData() {
   renderCats();
 }
 
+
+/* ---------- Preços ao vivo da storefront oficial (collshp/Shopee) ----------
+   Fonte de verdade: API GraphQL pública da loja do afiliado. O preço muda
+   várias vezes ao dia (medido: R$ 9,49 -> R$ 15,99 em minutos), por isso o
+   snapshot em products.json é apenas fallback. CORS verificado em 2026-11-27.
+--------------------------------------------------------------------------- */
+// itemCard é um campo Object (JSON opaco) — não aceita subseleção.
+const GQL_PRECOS = `query StorefrontProductListQuery($urlSuffix:String,$page:LinktreelandingpagePaginationInput,$affiliateMeta:AffiliateMetaInput,$uuId:String,$deviceId:String,$cid:String,$language:String,$sortType:SortType){storefrontProductList(urlSuffix:$urlSuffix,page:$page,affiliateMeta:$affiliateMeta,uuId:$uuId,deviceId:$deviceId,cid:$cid,language:$language,sortType:$sortType){itemList{linkId link itemCard} pagination{hasMore}}}`;
+
+function moneyFromApi(v) {
+  // A API da Shopee/collshp retorna preço em centavos x 100: 5990000 = R$ 59,90
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.round(n / 1000) / 100 : null;
+}
+
+async function fetchPrecosAoVivo() {
+  const uuId = (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx');
+  const deviceId = uuId.replace(/-/g, '').slice(0, 16).toUpperCase();
+  const mapa = new Map();
+  let offset = 0;
+  for (let pagina = 0; pagina < 5; pagina++) {
+    const body = {
+      operationName: 'StorefrontProductListQuery',
+      query: GQL_PRECOS,
+      variables: {
+        urlSuffix: 'josmarstore',
+        affiliateMeta: { affiliateId: '18304800606', userId: '660210480' },
+        uuId, deviceId, cid: 'br', language: 'pt-BR', sortType: 'ITEM_CREATE_LATEST',
+        page: { offset: String(offset), limit: '50', hasMore: false, totalCount: '0' },
+      },
+    };
+    const resp = await fetch('https://collshp.com/api/v3/gql/graphql?q=StorefrontProductListQuery', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+    });
+    if (!resp.ok) throw new Error('storefront HTTP ' + resp.status);
+    const json = await resp.json();
+    if (json.errors?.length) throw new Error(json.errors[0].message || 'erro GraphQL');
+    const sl = json?.data?.storefrontProductList || {};
+    for (const item of sl.itemList || []) {
+      const card = item.itemCard || {};
+      const asset = card.itemCardDisplayedAsset || {};
+      const ip = (card.itemData || {}).itemCardDisplayPrice || {};
+      const preco = moneyFromApi(asset?.displayPrice?.price);
+      if (preco == null) continue;
+      const desc = ip.discount != null && String(ip.discount) !== '0' ? String(ip.discount) : null;
+      mapa.set(String(item.linkId), {
+        preco,
+        preco_original: desc ? moneyFromApi(ip.originalPrice) : null,
+        desconto: desc,
+        vendidos: asset?.soldCount?.text || null,
+        link: item.link || null,
+      });
+    }
+    const mais = sl.pagination?.hasMore;
+    if (!mais) break;
+    offset += 50;
+  }
+  return mapa;
+}
+
+
+/* ---------- Atualização contínua (o visitante NÃO precisa ter a loja aberta) ----------
+   A consulta é feita pelo navegador do visitante direto na API pública da
+   storefront. Gatilhos: volta/avanço, troca de aba, foco, scroll, clique numa
+   oferta, reconexão e polling leve. Um intervalo mínimo evita sobrecarregar a API.
+----------------------------------------------------------------------------------- */
+const MIN_INTERVALO_MS = 20000;
+let ultimaConsulta = 0;
+let emAtualizacao = false;
+let timerDebounce = null;
+
+function atualizarPrecosNoDOM() {
+  const porId = new Map(produtos.map(p => [String(p.id), p]));
+  document.querySelectorAll('.card[data-id]').forEach(card => {
+    const p = porId.get(card.dataset.id);
+    if (!p) return;
+    const preco = card.querySelector('.card-price .num');
+    if (preco && p.preco != null) preco.textContent = fmtPrice(p.preco);
+    const old = card.querySelector('.card-old');
+    if (old) {
+      if (p.preco_original != null) { old.textContent = 'R$ ' + fmtPrice(p.preco_original); old.hidden = false; }
+      else { old.hidden = true; }
+    }
+    const badge = card.querySelector('.card-badge');
+    if (badge) {
+      if (p.desconto && String(p.desconto) !== '0') { badge.textContent = '-' + p.desconto + '%'; badge.hidden = false; }
+      else { badge.hidden = true; }
+    }
+    const vend = card.querySelector('.sold-bar strong');
+    if (vend && p.vendidos) vend.textContent = String(p.vendidos).replace('Vendido(s)', 'vend.');
+  });
+}
+
+function agendarAtualizacao(motivo) {
+  if (document.visibilityState === 'hidden') return;
+  clearTimeout(timerDebounce);
+  timerDebounce = setTimeout(async () => {
+    const decorrido = Date.now() - ultimaConsulta;
+    if (emAtualizacao || decorrido < MIN_INTERVALO_MS) return;
+    emAtualizacao = true;
+    try { await aplicarPrecosAoVivo(); }
+    finally { emAtualizacao = false; }
+  }, 350);
+}
+
+function instalarGatilhos() {
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') agendarAtualizacao('aba-visitada');
+  });
+  window.addEventListener('pageshow', (e) => agendarAtualizacao(e.persisted ? 'bfcache' : 'pagina'));
+  window.addEventListener('popstate', () => agendarAtualizacao('voltar-avancar'));
+  window.addEventListener('focus', () => agendarAtualizacao('foco'));
+  window.addEventListener('online', () => agendarAtualizacao('reconexao'));
+  let ultimoScroll = 0;
+  window.addEventListener('scroll', () => {
+    const agora = Date.now();
+    if (agora - ultimoScroll > 4000) { ultimoScroll = agora; agendarAtualizacao('scroll'); }
+  }, { passive: true });
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.card[data-id]')) agendarAtualizacao('abrir-oferta');
+  });
+  setInterval(() => agendarAtualizacao('polling'), 60000);
+}
+
+async function aplicarPrecosAoVivo() {
+  const el = document.getElementById('atualizado');
+  try {
+    const mapa = await fetchPrecosAoVivo();
+    let n = 0;
+    for (const p of produtos) {
+      const v = mapa.get(String(p.id));
+      if (!v) continue;
+      p.preco = v.preco;
+      p.preco_original = v.preco_original;
+      p.desconto = v.desconto;
+      if (v.vendidos) p.vendidos = v.vendidos;
+      if (v.link) p.link = v.link;
+      n++;
+    }
+    if (n) {
+      atualizarPrecosNoDOM();
+      const agora = new Date();
+      ultimaConsulta = Date.now();
+      if (el) {
+        el.textContent = `Preço real Shopee · ${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
+        el.dateTime = agora.toISOString();
+      }
+    }
+  } catch (err) {
+    console.warn('Preço ao vivo indisponível; usando snapshot verificado:', err.message);
+    if (el) el.textContent = 'Preço verificado em ' + (el.dateTime || '18/11/2026').slice(0, 10);
+  }
+}
+
 async function loadMeta() {
   const el = document.getElementById('atualizado');
   if (!el) return;
@@ -66,7 +220,7 @@ function renderCard(p, i = 0) {
     : '';
   const sold = p.vendidos ? `<span class="sold-bar"><strong>${escapeHTML(p.vendidos.replace('Vendido(s)','vend.'))}</strong></span>` : '';
   return `
-    <a class="card fadeup" href="${escapeAttr(p.link)}" rel="noopener sponsored nofollow" target="_blank" aria-label="${escapeAttr(p.nome)} — abrir na Shopee">
+    <a class="card fadeup" data-id="${escapeAttr(String(p.id))}" href="${escapeAttr(p.link)}" rel="noopener sponsored nofollow" target="_blank" aria-label="${escapeAttr(p.nome)} — abrir na Shopee">
       <div class="card-img">${discBlock}<img src="${escapeAttr(p.imagem)}" alt="${escapeAttr(p.nome)}" ${i === 0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} onerror="this.onerror=null;this.src='placeholder.svg'" /></div>
       <div class="card-body">
         <h3 class="card-title">${escapeHTML(p.nome)}</h3>
@@ -132,16 +286,13 @@ function renderCats() {
       const metaLabel = (CATEGORIAS.find(c => c.id === k) || {}).label || k;
       const sample = produtos.find(p => p.categoria === k);
       const img = sample ? sample.imagem : '';
-      const featured = produtos.find(p => p.categoria === k && p.desconto) || sample;
-      const featuredPrice = featured?.preco != null ? 'R$ ' + fmtPrice(featured.preco) : '';
       return `
         <a class="card fadeup" href="#ofertas" aria-label="Ver ${escapeAttr(metaLabel)}: ${counts[k]} ofertas">
           <div class="card-img"><img src="${escapeAttr(img)}" alt="${escapeAttr(metaLabel)}" loading="lazy" onerror="this.onerror=null;this.src='placeholder.svg'" /></div>
           <div class="card-body">
             <h3 class="card-title" style="min-height:0">${escapeHTML(metaLabel)}</h3>
             <p class="card-meta">${counts[k]} ofertas</p>
-            <div class="card-price-row"><span class="card-price">${escapeHTML(featuredPrice)}</span></div>
-            <span class="card-cta">Ver ofertas</span>
+            <span class="card-cta">Ver ofertas →</span>
           </div>
         </a>`;
     }).join('');
@@ -166,5 +317,6 @@ document.querySelectorAll('.copy-btn').forEach(btn => {
   });
 });
 
+instalarGatilhos();
 loadMeta();
 loadData();

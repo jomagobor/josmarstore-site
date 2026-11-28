@@ -1,299 +1,139 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Atualiza preços de products.json a partir da Shopee via CDP (Brave logado).
+Atualiza products.json com os preços REAIS da storefront oficial do afiliado.
 
-O que faz:
-  1. Conecta no CDP (http://127.0.0.1:9222) e usa uma aba logada da Shopee.
-  2. Captura uuId/deviceId/affiliateId/userId das requisições GraphQL reais da rede
-     (Network.requestWillBeSent) — nada é inventado ou fixo no código.
-  3. Consulta a storefront GraphQL do afiliado, extrai itemId + preço + desconto +
-     vendidos e atualiza apenas os campos que mudaram em products.json.
-  4. Grava meta.json com a data real da verificação (usada pelo site).
+Fonte de verdade: API GraphQL pública da loja collshp.com/josmarstore
+(a mesma que o site consulta ao vivo). Motivo da troca: a captura via sessão
+logada da Shopee (CDP) produziu 29 preços divergentes da loja oficial em
+2026-11-27, além de fallback com preço repetido (R$ 132,91 em 3 itens).
 
 Uso:
-  python3 tools/atualiza_precos.py --dry-run     # mostra o que mudaria, não escreve
-  python3 tools/atualiza_precos.py               # aplica e grava
+  python3 tools/atualiza_precos.py --dry-run
+  python3 tools/atualiza_precos.py
 
-Pré-requisitos:
-  - Brave iniciado com --remote-debugging-port=9222 e logado na Shopee
-  - pip install websocket-client
-  - aba da Shopee aberta (storefront do afiliado)
-
-Se o CDP não estiver disponível, o script falha com mensagem clara — nunca finge sucesso.
+Sem dependências externas (urllib da stdlib). Nunca finge sucesso: se a API
+falhar, encerra com erro e não escreve nada.
 """
 import argparse
 import json
 import os
 import sys
-import time
 import urllib.request
-from datetime import date
+import uuid
+from datetime import date, datetime, timezone
 
-CDP_PORT = int(os.environ.get("CDP_PORT", "9222"))
-CDP_URL = f"http://127.0.0.1:{CDP_PORT}"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PRODUCTS_PATH = os.path.join(ROOT, "products.json")
-META_PATH = os.path.join(ROOT, "meta.json")
+PRODUCTS = os.path.join(ROOT, "products.json")
+META = os.path.join(ROOT, "meta.json")
+URL = "https://collshp.com/api/v3/gql/graphql?q=StorefrontProductListQuery"
 
-GQL_QUERY = """query StorefrontProductListQuery(
-  $affiliateMeta: AffiliateMetaInput!, $cid: String!, $uuId: String!,
-  $deviceId: String!, $language: String!, $page: PageInput!, $sortType: String!
-) {
-  storefrontProductList(
-    affiliateMeta: $affiliateMeta, cid: $cid, uuId: $uuId, deviceId: $deviceId,
-    language: $language, page: $page, sortType: $sortType
-  ) {
-    items {
-      itemCard {
-        itemId
-        itemCardDisplayedAsset {
-          displayPrice { price }
-          soldCount { text }
-          discountTag { discountText }
-        }
-        itemData { itemCardDisplayPrice { price originalPrice discount } }
-      }
-    }
-  }
-}"""
+# itemCard é um campo Object (JSON opaco) — NÃO aceita seleção de subcampos.
+QUERY = """query StorefrontProductListQuery($urlSuffix:String,$page:LinktreelandingpagePaginationInput,$affiliateMeta:AffiliateMetaInput,$uuId:String,$deviceId:String,$cid:String,$language:String,$sortType:SortType){storefrontProductList(urlSuffix:$urlSuffix,page:$page,affiliateMeta:$affiliateMeta,uuId:$uuId,deviceId:$deviceId,cid:$cid,language:$language,sortType:$sortType){itemList{linkId link itemCard} pagination{hasMore totalCount}}}"""
 
 
-def cdp_targets():
+def money(v):
     try:
-        with urllib.request.urlopen(f"{CDP_URL}/json/list", timeout=8) as r:
-            return json.load(r)
-    except Exception as exc:
-        raise RuntimeError(
-            f"CDP indisponível em {CDP_URL}: {exc}. "
-            "Inicie o Brave com --remote-debugging-port=9222 e logue na Shopee."
-        ) from exc
-
-
-class CDP:
-    def __init__(self, ws_url):
-        try:
-            import websocket  # websocket-client
-        except ImportError as exc:
-            raise RuntimeError("Dependência ausente: pip install websocket-client") from exc
-        self.ws = websocket.create_connection(ws_url, timeout=30)
-        self.mid = 0
-
-    def send(self, method, params=None):
-        self.mid += 1
-        mid = self.mid
-        self.ws.send(json.dumps({"id": mid, "method": method, "params": params or {}}))
-        while True:
-            msg = json.loads(self.ws.recv())
-            # eventos de rede são descartados aqui; a captura é feita em capture_identifiers
-            if msg.get("id") == mid:
-                return msg.get("result", {})
-
-    def evaluate(self, expression, context_id):
-        r = self.send("Runtime.evaluate", {
-            "expression": expression, "contextId": context_id,
-            "returnByValue": True, "awaitPromise": True,
-        })
-        if "exceptionDetails" in r:
-            raise RuntimeError("Runtime.evaluate falhou: " + str(r["exceptionDetails"]))
-        return r.get("result", {}).get("value")
-
-    def close(self):
-        try:
-            self.ws.close()
-        except Exception:
-            pass
-
-
-def page_context(cdp):
-    contexts = cdp.send("Runtime.getExecutionContexts").get("contexts", [])
-    for ctx in contexts:
-        if ctx.get("auxData", {}).get("isDefault"):
-            return ctx["id"]
-    return contexts[0]["id"] if contexts else None
-
-
-def capture_identifiers(cdp):
-    """Lê uuId/deviceId/affiliateId/userId de requisições GraphQL reais (sem inventar)."""
-    import websocket
-    found = {}
-    cdp.mid += 1
-    mid = cdp.mid
-    cdp.ws.send(json.dumps({"id": mid, "method": "Network.enable", "params": {}}))
-    deadline = time.time() + 12
-    while time.time() < deadline and len(found) < 4:
-        try:
-            msg = json.loads(cdp.ws.recv())
-        except Exception:
-            break
-        method = msg.get("method", "")
-        if method not in ("Network.requestWillBeSent", "Network.requestWillBeSentExtraInfo"):
-            continue
-        req = msg.get("params", {}).get("request", {})
-        if "graphql" not in req.get("url", ""):
-            continue
-        data = req.get("postData")
-        if not data:
-            continue
-        try:
-            payload = json.loads(data)
-        except Exception:
-            continue
-        variables = payload.get("variables") or {}
-        aff = variables.get("affiliateMeta") or {}
-        found["affiliateId"] = str(aff.get("affiliateId", ""))
-        found["userId"] = str(aff.get("userId", ""))
-        found["uuId"] = str(variables.get("uuId", ""))
-        found["deviceId"] = str(variables.get("deviceId", ""))
-        found = {k: v for k, v in found.items() if v and v != "None"}
-    return found
-
-
-def normalize(v):
-    if v is None:
-        return None
-    return round(float(v), 2)
-
-
-def parse_discount(v):
-    if v is None:
-        return None
-    s = str(v).replace("%", "").strip()
-    try:
-        return str(int(float(s)))
-    except ValueError:
+        return round(int(v) / 100000, 2)
+    except (TypeError, ValueError):
         return None
 
 
-def extract_items(gql_value):
-    """Extrai (itemId, preco, preco_original, desconto, vendidos) da resposta GraphQL."""
-    out = []
-    try:
-        data = gql_value if isinstance(gql_value, dict) else json.loads(gql_value)
-    except Exception:
-        return out
-    items = (data.get("data", {}).get("storefrontProductList", {}) or {}).get("items", []) or []
-    for wrapper in items:
-        card = wrapper.get("itemCard") or {}
-        iid = str(card.get("itemId") or "")
-        if not iid:
-            continue
-        asset = card.get("itemCardDisplayedAsset") or {}
-        item_data = card.get("itemData") or {}
-        price = normalize((asset.get("displayPrice") or {}).get("price"))
-        original = normalize((item_data.get("itemCardDisplayPrice") or {}).get("originalPrice"))
-        discount = parse_discount((asset.get("discountTag") or {}).get("discountText"))
-        sold = (asset.get("soldCount") or {}).get("text")
-        out.append({
-            "id": iid, "preco": price, "preco_original": original,
-            "desconto": discount, "vendidos": sold,
-        })
-    return out
-
-
-def build_js(ids, offset, limit):
+def buscar_pagina(offset, uuId, deviceId, timeout=25):
     variables = {
-        "affiliateMeta": {"affiliateId": ids["affiliateId"], "userId": ids["userId"]},
-        "cid": "br", "uuId": ids["uuId"], "deviceId": ids["deviceId"],
-        "language": "pt-BR", "page": {"offset": offset, "limit": limit},
+        "urlSuffix": "josmarstore",
+        "affiliateMeta": {"affiliateId": "18304800606", "userId": "660210480"},
+        "uuId": uuId, "deviceId": deviceId, "cid": "br", "language": "pt-BR",
         "sortType": "ITEM_CREATE_LATEST",
+        "page": {"offset": str(offset), "limit": "50", "hasMore": False, "totalCount": "0"},
     }
-    return ("(async () => { const r = await fetch("
-            "'/api/v3/gql/graphql?q=StorefrontProductListQuery', {"
-            "method:'POST', credentials:'include', headers:{'Content-Type':'application/json'},"
-            "body: JSON.stringify({operationName:'StorefrontProductListQuery',"
-            + json.dumps("query: " + json.dumps(GQL_QUERY)) + ", variables:" + json.dumps(variables) + "})});"
-            "return await r.json(); })()")
+    body = json.dumps({"operationName": "StorefrontProductListQuery", "query": QUERY, "variables": variables}).encode()
+    req = urllib.request.Request(URL, data=body, headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        data = json.loads(r.read().decode("utf-8"))
+    if data.get("errors"):
+        raise RuntimeError("GraphQL: " + str(data["errors"][0].get("message")))
+    return (data.get("data", {}).get("storefrontProductList", {}) or {})
 
 
-def apply_updates(produtos, fetched):
-    """Aplica apenas campos que mudaram. Retorna (produtos, mudanças)."""
-    by_id = {f["id"]: f for f in fetched}
+def buscar_todos():
+    u = str(uuid.uuid4())
+    device = u.replace("-", "")[:16].upper()
+    mapa = {}
+    offset = 0
+    for _ in range(5):
+        sl = buscar_pagina(offset, u, device)
+        itens = sl.get("itemList") or []
+        for x in itens:
+            card = x.get("itemCard") or {}
+            asset = card.get("itemCardDisplayedAsset") or {}
+            ip = (card.get("itemData") or {}).get("itemCardDisplayPrice") or {}
+            preco = money((asset.get("displayPrice") or {}).get("price"))
+            if preco is None:
+                continue
+            desc = ip.get("discount")
+            desconto = str(desc) if desc not in (None, 0, "0") else None
+            mapa[str(x["linkId"])] = {
+                "preco": preco,
+                "preco_original": money(ip.get("originalPrice")) if desconto else None,
+                "desconto": desconto,
+                "vendidos": (asset.get("soldCount") or {}).get("text"),
+                "link": x.get("link"),
+            }
+        if not sl.get("pagination", {}).get("hasMore"):
+            break
+        offset += 50
+    return mapa
+
+
+def aplicar(produtos, mapa):
     mudancas = []
     for p in produtos:
-        f = by_id.get(str(p.get("id")))
-        if not f:
+        v = mapa.get(str(p.get("id")))
+        if not v:
             continue
-        for campo in ("preco", "preco_original", "desconto", "vendidos"):
-            if campo in f and f[campo] != p.get(campo):
-                mudancas.append({"id": p["id"], "campo": campo,
-                                 "de": p.get(campo), "para": f[campo]})
-                p[campo] = f[campo]
-    return produtos, mudancas
+        for campo, novo in v.items():
+            if novo is not None and p.get(campo) != novo:
+                mudancas.append({"id": p["id"], "campo": campo, "de": p.get(campo), "para": novo})
+                p[campo] = novo
+    return mudancas
 
 
-def run(dry_run=False):
-    with open(PRODUCTS_PATH, encoding="utf-8") as f:
+def run(dry=False):
+    with open(PRODUCTS, encoding="utf-8") as f:
         produtos = json.load(f)
-    print(f"Catálogo: {len(produtos)} produtos")
-
-    targets = cdp_targets()
-    tab = next((t for t in targets if "shopee.com.br" in t.get("url", "")), None)
-    if not tab:
-        raise RuntimeError("Nenhuma aba da Shopee logada no Brave. Abra shopee.com.br e entre na sua conta.")
-    print(f"ABA Shopee: {tab.get('title', '')[:60]}")
-
-    cdp = CDP(tab["webSocketDebuggerUrl"])
-    try:
-        ctx = page_context(cdp)
-        if not ctx:
-            raise RuntimeError("Sem execution context da página")
-        cdp.send("Runtime.enable")
-        ids = capture_identifiers(cdp)
-        required = ("affiliateId", "userId", "uuId", "deviceId")
-        missing = [k for k in required if not ids.get(k)]
-        if missing:
-            raise RuntimeError(
-                "Não foi possível capturar da rede: " + ", ".join(missing) +
-                ". Recarregue a storefront logada com o DevTools aberto e tente de novo."
-            )
-        print("Identificadores capturados da rede: " + ", ".join(sorted(ids)))
-
-        cdp.send("Runtime.enable")
-        fetched = []
-        for offset in range(0, 200, 50):
-            value = cdp.evaluate(build_js(ids, offset, 50), ctx)
-            page_items = extract_items(value)
-            if not page_items:
-                break
-            fetched.extend(page_items)
-            time.sleep(0.8)
-    finally:
-        cdp.close()
-
-    print(f"Preços capturados: {len(fetched)}")
-    if not fetched:
-        raise RuntimeError("Nenhum item retornado pela GraphQL — nada foi alterado.")
-
-    produtos, mudancas = apply_updates(produtos, fetched)
+    print(f"Catálogo local: {len(produtos)} produtos")
+    mapa = buscar_todos()
+    print(f"Itens na storefront oficial: {len(mapa)}")
+    if not mapa:
+        raise RuntimeError("API retornou zero itens — nada foi alterado")
+    mudancas = aplicar(produtos, mapa)
     print(f"Mudanças: {len(mudancas)}")
-    for m in mudancas[:20]:
-        print(f"  {m['id']} {m['campo']}: {m['de']} -> {m['para']}")
-
-    if dry_run:
-        print("DRY-RUN: nenhum arquivo escrito.")
-        return mudancas
-
-    tmp = PRODUCTS_PATH + ".tmp"
+    for m in mudancas[:15]:
+        print(f"  {m['id']} {m['campo']}: {m['de']!r} -> {m['para']!r}")
+    if dry:
+        print("DRY-RUN: nada escrito")
+        return
+    tmp = PRODUCTS + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(produtos, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    os.replace(tmp, PRODUCTS_PATH)
-    with open(META_PATH, "w", encoding="utf-8") as f:
+    os.replace(tmp, PRODUCTS)
+    with open(META, "w", encoding="utf-8") as f:
         json.dump({
             "atualizado_em": date.today().isoformat(),
-            "fonte": "tools/atualiza_precos.py (Shopee via CDP)",
+            "verificado_em": datetime.now(timezone.utc).isoformat(),
+            "fonte": "API GraphQL pública da storefront collshp.com/josmarstore",
             "total_produtos": len(produtos),
             "nota": "Data real da última verificação de preços."
         }, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    print(f"Gravado: {PRODUCTS_PATH} e {META_PATH}")
-    return mudancas
+    print(f"Gravado: {PRODUCTS} e {META}")
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description="Atualiza preços da Shopee via CDP")
-    ap.add_argument("--dry-run", action="store_true", help="mostra mudanças sem escrever")
+    ap = argparse.ArgumentParser(description="Atualiza preços a partir da storefront oficial")
+    ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     try:
         run(args.dry_run)

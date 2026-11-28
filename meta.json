@@ -1,6 +1,7 @@
 {
-  "atualizado_em": "2026-11-18",
-  "fonte": "data do último commit que alterou products.json (git log -1 --format=%cs -- products.json)",
+  "atualizado_em": "2026-11-27",
+  "verificado_em": "2026-11-28T00:29:57.944112+00:00",
+  "fonte": "API GraphQL pública da storefront collshp.com/josmarstore",
   "total_produtos": 112,
-  "nota": "Data de verificação real do catálogo. Não é gerada por visualização da página."
+  "nota": "Data real da última verificação de preços."
 }

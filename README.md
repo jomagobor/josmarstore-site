@@ -17,8 +17,8 @@ Curadoria de **112 ofertas reais** da loja JosmarStore, com preço verificado na
 | `style.css` | Base da vitrine |
 | `tokens.css` | Sistema de tokens: navy/ouro amostrados da logomarca real |
 | `design.css` | Camada de design do redesign (filete dourado, grid, responsivo, reduced-motion) |
-| `app.js` | Busca, filtros e render dos cards; carrega `products.json` e `meta.json` via `fetch` |
-| `products.json` | Fonte única do catálogo (112 produtos, preços e links) |
+| `app.js` | Busca, filtros e render; **atualiza preços ao vivo** da API da storefront |
+| `products.json` | Catálogo base (112 produtos). **Preços são sobrescritos ao vivo** pela API da storefront |
 | `meta.json` | Data real da última verificação de preços |
 | `assets/josmar-logo.jpg` | Logomarca original — âncora da identidade |
 | `tools/atualiza_precos.py` | Atualizador de preços via CDP da Shopee |
@@ -33,7 +33,7 @@ Curadoria de **112 ofertas reais** da loja JosmarStore, com preço verificado na
 - **Responsivo:** 4 / 2 / 1 colunas em 1280 / 768 / 390 px; `prefers-reduced-motion` efetivo (`.live-dot` parado).
 - **Acessibilidade:** Lighthouse 1,00 em acessibilidade, boas práticas e SEO; zero falhas.
 - **Performance:** HTML caiu de 47 KB para 8,6 KB ao externalizar o catálogo.
-- **Honestidade:** a data exibida vem do commit real de `products.json` — não é decorativa. CNPJ "a definir" foi removido em vez de inventado.
+- **Preço real (ao vivo):** o navegador do visitante consulta a API pública da storefront (collshp/Shopee) — ele **não** precisa ter a loja aberta. Gatilhos: carregamento, voltar/avançar (`popstate`/`pageshow`), troca de aba (`visibilitychange`), foco da janela, scroll, clique numa oferta, reconexão (`online`) e polling a cada 60 s. Intervalo mínimo de 20 s entre consultas e atualização cirúrgica do texto (sem reconstruir a grade). Se a API falhar, o site mostra a data do snapshot em vez de fingir que é ao vivo. O preço muda várias vezes ao dia — snapshot estático causava divergência de até R$ 82,92. Se a consulta falhar, o site mostra a data do snapshot em vez de fingir que é ao vivo. CNPJ "a definir" foi removido em vez de inventado.
 
 Direção de arte: inspiração Hallmark declarada, **sem cópia de layout de terceiros**. A logomarca original foi preservada; a evolução foi apenas no tratamento (matte navy, filete dourado).
 
