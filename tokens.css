@@ -88,3 +88,19 @@
   --dur-short: 220ms;
   --dur-long: 420ms;
 }
+
+/* Fase C — rampa de ink (Apple HIG: dark eleva clareando) + acento raro */
+:root {
+  --ink-canvas: #08131f;
+  --ink-surface: #0b1b2b;
+  --ink-surface-2: #102b41;
+  --ink-elevated: #163a56;
+  --ink-border: #244760;
+  --ink-text: #f4f6f8;
+  --ink-muted: #adbac7;
+  --rare-accent: #b5523a;  /* usado UMA vez por página */
+  --on-rare: #ffffff;       /* 4,96:1 sobre rare-accent */
+  --motion-state: 100ms;
+  --motion-enter: 250ms;
+  --motion-exit: 150ms;
+}

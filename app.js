@@ -250,7 +250,7 @@ async function aplicarPrecosAoVivo() {
       const provaOfertas = document.getElementById('prova-ofertas');
       if (provaOfertas) provaOfertas.textContent = String(produtos.length);
       const provaHora = document.getElementById('prova-horario');
-      if (provaHora) provaHora.textContent = agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      if (provaHora) { const alvo = provaHora.querySelector('.rare-accent') || provaHora; alvo.textContent = agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); }
       const cats = new Set(produtos.map(x => x.categoria).filter(Boolean));
       const provaCats = document.getElementById('prova-categorias');
       if (provaCats) provaCats.textContent = String(cats.size);

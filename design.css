@@ -256,3 +256,18 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   .porque summary { min-height: 24px; }
 }
+
+/* ---- Fase C: acento raro único, micro-labels e motion tokens ---- */
+.rare-accent {
+  display: inline-block; background: var(--rare-accent); color: var(--on-rare);
+  padding: 2px 8px; border-radius: 5px; font-variant-numeric: tabular-nums;
+}
+.hero-proof-item span, .card-disclosure, .curadoria-badge, .shelf-num {
+  letter-spacing: 0.04em;
+}
+.card, .shelf-arrow, .shelf-link, .porque summary {
+  transition-duration: var(--motion-state, 100ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .shelf-arrow, .shelf-link, .porque summary { transition-duration: 0ms !important; }
+}
