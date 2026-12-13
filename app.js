@@ -302,12 +302,12 @@ function renderCard(p, i = 0, criterio = null) {
   const btn = `<button class="compare-btn" type="button" data-id="${id}" aria-pressed="${comparados.has(String(p.id)) ? 'true' : 'false'}">${comparados.has(String(p.id)) ? 'Remover' : 'Comparar'}</button>`;
   return `<article class="card-wrap" data-id="${id}">
     <a class="card fadeup" data-id="${id}" href="${escapeAttr(p.link)}" rel="noopener sponsored nofollow" target="_blank">
-      <div class="card-img">${criterio ? `<span class="curadoria-badge">${escapeHTML(criterio)}</span>` : ''}${discBlock}<img src="${escapeAttr(p.imagem)}" alt="${escapeAttr(p.nome)}" ${i === 0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} onerror="this.onerror=null;this.src='placeholder.svg'" /></div>
+      <div class="card-img">${criterio ? `<span class="curadoria-badge">${escapeHTML(criterio)}</span>` : ''}<span class="market-badge loja-${escapeAttr(String(p.loja || 'shopee'))}">${escapeHTML(String(p.loja || 'shopee').toUpperCase())}</span>${discBlock}<img src="${escapeAttr(p.imagem)}" alt="${escapeAttr(p.nome)}" ${i === 0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} onerror="this.onerror=null;this.src='placeholder.svg'" /></div>
       <div class="card-body">
         <h3 class="card-title">${escapeHTML(p.nome)}</h3>
         <div class="card-meta">${sold}<span>Shopee</span></div>
         <div class="card-price-row">${priceBlock}</div>
-        <span class="card-disclosure">Publicidade · comissão Shopee, sem custo extra</span>
+        <span class="card-disclosure">Publicidade · comissão ${escapeHTML(String(p.loja || 'shopee').toUpperCase())}, sem custo extra</span>
         <span class="card-cta">${p.esgotado ? 'Ver na Shopee' : 'Ver oferta'}</span>
       </div>
     </a>${btn}${criterio ? `<details class="porque"><summary>Por que selecionamos</summary><p>${escapeHTML(motivoCuradoria(p, criterio))}</p></details>` : ''}</article>`;
@@ -337,6 +337,7 @@ function applyFilters(source) {
 function renderLinha(p) {
   const id = escapeAttr(String(p.id));
   const desc = p.desconto && String(p.desconto) !== '0' ? `-${p.desconto}%` : '';
+  const loja = String(p.loja || 'shopee').toUpperCase();
   const orig = p.preco_original != null ? `de R$ ${fmtPrice(p.preco_original)}` : '';
   const vend = p.vendidos ? escapeHTML(String(p.vendidos).replace('Vendido(s)', 'vend.')) : '';
   return `<article class="lista-item" data-id="${id}">
@@ -345,7 +346,7 @@ function renderLinha(p) {
       <span class="lista-preco">R$ <span class="num">${p.preco != null ? fmtPrice(p.preco) : ''}</span></span>
       <span class="lista-orig">${orig} ${desc}</span>
       <span class="lista-meta">${vend} · ${escapeHTML(p.categoria || '')}</span>
-      <span class="card-disclosure">Publicidade · comissão Shopee, sem custo extra</span>
+      <span class="card-disclosure">Publicidade · comissão ${escapeHTML(String(p.loja || 'shopee')).toUpperCase()}, sem custo extra</span>
     </a>
     <button class="compare-btn" type="button" data-id="${id}" aria-pressed="${comparados.has(String(p.id)) ? 'true' : 'false'}">${comparados.has(String(p.id)) ? 'Remover' : 'Comparar'}</button>
   </article>`;
@@ -368,6 +369,7 @@ function renderComparador() {
       ${linha('De', p => p.preco_original != null ? 'R$ ' + fmtPrice(p.preco_original) : '—')}
       ${linha('Desconto', p => p.desconto ? '-' + p.desconto + '%' : '—')}
       ${linha('Vendidos', p => p.vendidos ? escapeHTML(p.vendidos) : '—')}
+      ${linha('Loja', p => escapeHTML(String(p.loja || 'shopee').toUpperCase()))}
       ${linha('Categoria', p => escapeHTML(p.categoria || '—'))}
       <div class="cmp-linha"><span>Link</span>${itens.map(p => `<a href="${escapeAttr(p.link)}" rel="noopener sponsored nofollow" target="_blank">Ver oferta ↗</a>`).join('')}</div>
     </div>`;

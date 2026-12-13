@@ -10,7 +10,11 @@
     "badge": "Fixado",
     "imagem": "https://down-br.img.susercontent.com/br-11134207-820lf-mlry6swe21vq1d.avif",
     "link": "https://s.shopee.com.br/1W0RycHa9W",
-    "esgotado": true
+    "esgotado": true,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/1W0RycHa9W",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "46717633",
@@ -23,7 +27,11 @@
     "badge": null,
     "imagem": "https://down-bs-br.img.susercontent.com/br-11134207-81ztc-mjijmrzn5jb748.avif",
     "link": "https://s.shopee.com.br/5LDV5tWDBK",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/5LDV5tWDBK",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "42850756",
@@ -36,7 +44,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-820lf-mnbrj8j1ntvkca.avif",
     "link": "https://s.shopee.com.br/5VVQhbK5v5",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/5VVQhbK5v5",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "42473784",
@@ -49,7 +61,11 @@
     "badge": null,
     "imagem": "https://down-bs-br.img.susercontent.com/br-11134207-820lm-mqhx7dp5pp1db8.avif",
     "link": "https://s.shopee.com.br/AUtybGdcGW",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/AUtybGdcGW",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "42473695",
@@ -62,7 +78,11 @@
     "badge": null,
     "imagem": "https://down-bs-br.img.susercontent.com/br-11134207-820ln-mqkilx6butj431.avif",
     "link": "https://s.shopee.com.br/8KpU1CAQMh",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/8KpU1CAQMh",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "42473534",
@@ -75,7 +95,11 @@
     "badge": null,
     "imagem": "https://down-bs-br.img.susercontent.com/br-11134207-820lt-mrpdjfz6pgxy60.avif",
     "link": "https://s.shopee.com.br/7AdWcrFJUr",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/7AdWcrFJUr",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315510",
@@ -88,7 +112,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-7r98o-lsss0fp6ziuc66.avif",
     "link": "https://s.shopee.com.br/2qQ5VqPCAj",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/2qQ5VqPCAj",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "42318964",
@@ -101,7 +129,11 @@
     "badge": null,
     "imagem": "https://down-zl-br.img.susercontent.com/br-11134207-820lz-mr7x31w9b9xh26.avif",
     "link": "https://s.shopee.com.br/30ntlRE3gg",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/30ntlRE3gg",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "42318874",
@@ -114,7 +146,11 @@
     "badge": null,
     "imagem": "https://down-zl-br.img.susercontent.com/br-11134207-7r98o-mb3ukaatdpcfe8.avif",
     "link": "https://s.shopee.com.br/30ntlK3pB7",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/30ntlK3pB7",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "42318837",
@@ -127,7 +163,11 @@
     "badge": null,
     "imagem": "https://down-zl-br.img.susercontent.com/br-11134207-7r98o-manmojilmltl57.avif",
     "link": "https://s.shopee.com.br/50Yy8votDp",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/50Yy8votDp",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "42318803",
@@ -140,7 +180,11 @@
     "badge": null,
     "imagem": "https://down-zl-br.img.susercontent.com/sg-11134201-820mr-mncwtd6hn1fl7f.avif",
     "link": "https://s.shopee.com.br/6VNlvckvsV",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/6VNlvckvsV",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "42318774",
@@ -153,7 +197,11 @@
     "badge": null,
     "imagem": "https://down-zl-br.img.susercontent.com/br-11134201-820lb-mqxahqsjsg7bc5.avif",
     "link": "https://s.shopee.com.br/7VGJ7Ow0e8",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/7VGJ7Ow0e8",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "42318627",
@@ -166,7 +214,11 @@
     "badge": null,
     "imagem": "https://down-zl-br.img.susercontent.com/br-11134207-820mh-mm7w7v3u25tw5e.avif",
     "link": "https://s.shopee.com.br/2LYCxhKrQx",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/2LYCxhKrQx",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "42318521",
@@ -179,7 +231,11 @@
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/br-11134207-820mc-mm8z1d4hknbaa4",
     "link": "https://s.shopee.com.br/70K2W5PXd3",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/70K2W5PXd3",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "42318469",
@@ -192,7 +248,11 @@
     "badge": null,
     "imagem": "https://down-zl-br.img.susercontent.com/br-11134207-820mc-mm8z1d4hknbaa4.avif",
     "link": "https://s.shopee.com.br/9056tfFx4B",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/9056tfFx4B",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "42318166",
@@ -205,7 +265,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-81zto-mkxs227g9m2q07.avif",
     "link": "https://s.shopee.com.br/8V8qIP8o8u",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/8V8qIP8o8u",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "42318120",
@@ -218,7 +282,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-820le-moy009e8iwat49.avif",
     "link": "https://s.shopee.com.br/7pt9V7hYN5",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/7pt9V7hYN5",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "42318068",
@@ -231,7 +299,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/sg-11134201-8259j-mqz70hkhiww235.avif",
     "link": "https://s.shopee.com.br/4VchWuIwMV",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/4VchWuIwMV",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "42318005",
@@ -244,7 +316,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134201-820m8-mqxu76hadn2f4c.avif",
     "link": "https://s.shopee.com.br/8KpQ5r2N4C",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/8KpQ5r2N4C",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "42317592",
@@ -257,7 +333,11 @@
     "badge": null,
     "imagem": "https://down-zl-br.img.susercontent.com/br-11134207-820lf-mngd3ilv5vyabf.avif",
     "link": "https://s.shopee.com.br/7pt9UPdKQH",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/7pt9UPdKQH",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "42279372",
@@ -270,7 +350,11 @@
     "badge": null,
     "imagem": "https://down-aka-br.img.susercontent.com/br-11134207-820ls-mmc7cabm0pok4d.avif",
     "link": "https://s.shopee.com.br/5foe8YS2x3",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/5foe8YS2x3",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "42220760",
@@ -283,7 +367,11 @@
     "badge": null,
     "imagem": "https://down-bs-br.img.susercontent.com/br-11134207-81ztm-mkzvxinnka9ud1.avif",
     "link": "https://s.shopee.com.br/80CXgObJxK",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/80CXgObJxK",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "37992512",
@@ -296,7 +384,11 @@
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/sg-11134201-7rd3t-lu9cxlgfrrjnf3",
     "link": "https://s.shopee.com.br/1qaPVx86Kh",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/1qaPVx86Kh",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "34370738",
@@ -309,7 +401,11 @@
     "badge": null,
     "imagem": "https://down-bs-br.img.susercontent.com/sg-11134201-7rdy9-m0ooxyln6mhabf.avif",
     "link": "https://s.shopee.com.br/2Vomzz6BBq",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/2Vomzz6BBq",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "34370668",
@@ -322,7 +418,11 @@
     "badge": null,
     "imagem": "https://down-bs-br.img.susercontent.com/9ad805498b1e3504e1f79de9b7815e02.avif",
     "link": "https://s.shopee.com.br/6feLxTYyeQ",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/6feLxTYyeQ",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "31434356",
@@ -335,7 +435,11 @@
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/br-11134207-7r98o-lzw43k3haecl96",
     "link": "https://s.shopee.com.br/6fdFM9EeJU",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/6fdFM9EeJU",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "31434211",
@@ -348,7 +452,11 @@
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/br-11134207-7r98o-m8p40jg6868h55",
     "link": "https://s.shopee.com.br/7Ksw9AhYLi",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/7Ksw9AhYLi",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315513",
@@ -361,7 +469,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-7r98o-m28ln0qcgynlae.avif",
     "link": "https://s.shopee.com.br/9fGqvQvc6y",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/9fGqvQvc6y",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30509181",
@@ -374,7 +486,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-7r98o-m1zip1earbvof7.avif",
     "link": "https://s.shopee.com.br/808cwMbYt5",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/808cwMbYt5",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315487",
@@ -387,7 +503,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-7r98o-m3ryxrnwikoo41.avif",
     "link": "https://s.shopee.com.br/AKWXieB4yj",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/AKWXieB4yj",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315499",
@@ -400,7 +520,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/sg-11134201-7rd47-lu9di1g2p76439.avif",
     "link": "https://s.shopee.com.br/1Vv9CPDlu2",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/1Vv9CPDlu2",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30565703",
@@ -413,7 +537,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-81z1k-mdvp2cinkqv761.avif",
     "link": "https://s.shopee.com.br/808cwLOd3x",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/808cwLOd3x",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30794810",
@@ -426,7 +554,11 @@
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/sg-11134201-7rd6x-luv5vclgwaxb45",
     "link": "https://s.shopee.com.br/7AZGBO45ye",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/7AZGBO45ye",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30794746",
@@ -439,7 +571,11 @@
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/br-11134207-81z1k-mhmmzlomujgh97",
     "link": "https://s.shopee.com.br/60NInB5ozh",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/60NInB5ozh",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315494",
@@ -452,7 +588,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-81z1k-mgcpzenwj0908e.avif",
     "link": "https://s.shopee.com.br/9Kdkh2COFc",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/9Kdkh2COFc",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30669315",
@@ -465,7 +605,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-820mb-mlfny48vszyed8.avif",
     "link": "https://s.shopee.com.br/9Kdkh2C7Ao",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/9Kdkh2C7Ao",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30565630",
@@ -478,7 +622,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-81z1k-me1hpe7lv6kg8d.avif",
     "link": "https://s.shopee.com.br/1gEGnbcJJQ",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/1gEGnbcJJQ",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30565767",
@@ -491,7 +639,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-81z1k-mi59t0ijd1ja72.avif",
     "link": "https://s.shopee.com.br/8V4aw9ltlx",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/8V4aw9ltlx",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315491",
@@ -504,7 +656,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-81z1k-mf04zn7hgd8l8a.avif",
     "link": "https://s.shopee.com.br/3LMUmeF2uK",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/3LMUmeF2uK",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30670495",
@@ -517,7 +673,11 @@
     "badge": null,
     "imagem": "https://down-bs-br.img.susercontent.com/br-11134201-7r98o-lnutbisib39j9f.avif",
     "link": "https://s.shopee.com.br/3VfuybaDvP",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/3VfuybaDvP",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30670378",
@@ -530,7 +690,11 @@
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/sg-11134201-8260i-mki6mjh7ny85a7",
     "link": "https://s.shopee.com.br/LitCTPZF2",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/LitCTPZF2",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30670315",
@@ -543,7 +707,11 @@
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/br-11134207-81z1k-me7a0j4a1ddt30",
     "link": "https://s.shopee.com.br/AKWF6djXON",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/AKWF6djXON",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30670186",
@@ -556,7 +724,11 @@
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/sg-11134201-7reo2-mdumnv61jg0tf7",
     "link": "https://s.shopee.com.br/8V4av0WzjZ",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/8V4av0WzjZ",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30669986",
@@ -569,7 +741,11 @@
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/br-11134207-7r98o-md1zxqkzk4jlbc",
     "link": "https://s.shopee.com.br/7VC3irzf9u",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/7VC3irzf9u",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30669470",
@@ -582,7 +758,11 @@
     "badge": null,
     "imagem": "https://down-bs-br.img.susercontent.com/br-11134207-81z1k-mgp7n8g9up6v54.avif",
     "link": "https://s.shopee.com.br/9pZyUQa2BL",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/9pZyUQa2BL",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30565910",
@@ -595,7 +775,11 @@
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/br-11134207-81z1k-meesecphbbi9dd",
     "link": "https://s.shopee.com.br/4qBFnLbRke",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/4qBFnLbRke",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30565700",
@@ -608,7 +792,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-81z1k-mgco2t9qhog0e2.avif",
     "link": "https://s.shopee.com.br/W2GcyoqLF",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/W2GcyoqLF",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30565701",
@@ -621,7 +809,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/9454f18bf791b1845c7d6ffab7d4a4a9.avif",
     "link": "https://s.shopee.com.br/16023qkMA",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/16023qkMA",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30565702",
@@ -634,7 +826,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-7r98o-mbo8zhosr0ih2d.avif",
     "link": "https://s.shopee.com.br/BPQEMq71D",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/BPQEMq71D",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30565704",
@@ -647,7 +843,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/cn-11134207-7qukw-lgjmegn52any5e.avif",
     "link": "https://s.shopee.com.br/2VnL0ehEHh",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/2VnL0ehEHh",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30565705",
@@ -660,7 +860,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/06d32460a2a7e0afa1f01d1e6c2d8bd7.avif",
     "link": "https://s.shopee.com.br/20r4Pjj8Ic",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/20r4Pjj8Ic",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30565527",
@@ -673,7 +877,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/sg-11134201-824j3-mf91f68k1n9q0a.avif",
     "link": "https://s.shopee.com.br/60NDAWQrB5",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/60NDAWQrB5",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30565528",
@@ -686,7 +894,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-81z1k-mgqyauzfcc8wdf.avif",
     "link": "https://s.shopee.com.br/5q3myDRUW4",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/5q3myDRUW4",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30565529",
@@ -699,7 +911,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-820lc-mlqhtfx2k9on44.avif",
     "link": "https://s.shopee.com.br/5fkMluS7r3",
-    "esgotado": true
+    "esgotado": true,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/5fkMluS7r3",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30565530",
@@ -712,7 +928,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-820ln-mly8ze0kcdmu00.avif",
     "link": "https://s.shopee.com.br/5VQwZbSlC2",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/5VQwZbSlC2",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30565531",
@@ -725,7 +945,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-81z1k-mg6jrghw8s1sbe.avif",
     "link": "https://s.shopee.com.br/5L7WNITOX1",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/5L7WNITOX1",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30565532",
@@ -738,7 +962,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/sg-11134201-7rd4q-lvkgz6kjwgt9b0.avif",
     "link": "https://s.shopee.com.br/7porLtJsSW",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/7porLtJsSW",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30565533",
@@ -751,7 +979,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/sg-11134201-7rd4k-lu5etfkbmlecf4.avif",
     "link": "https://s.shopee.com.br/7fVR9aKVnV",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/7fVR9aKVnV",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30565534",
@@ -764,7 +996,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/sg-11134201-7qvfa-lik6kmpy0bgtbf.avif",
     "link": "https://s.shopee.com.br/7VC0xHL98U",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/7VC0xHL98U",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315486",
@@ -777,7 +1013,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/sg-11134201-824gk-mfmojbabmuq221.avif",
     "link": "https://s.shopee.com.br/5Ao6Ac3z76",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/5Ao6Ac3z76",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30565383",
@@ -790,7 +1030,11 @@
     "badge": null,
     "imagem": "https://down-ws-br.img.susercontent.com/br-11134207-81z1k-mef4ovqhc9hf89.avif",
     "link": "https://s.shopee.com.br/qf70XVtz6",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/qf70XVtz6",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30509059",
@@ -803,7 +1047,11 @@
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/br-11134207-7r98o-m6nf0kpaoje8a6",
     "link": "https://s.shopee.com.br/4qBEEl5i70",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/4qBEEl5i70",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30508957",
@@ -816,7 +1064,11 @@
     "badge": null,
     "imagem": "https://down-bs-br.img.susercontent.com/br-11134207-7r98o-m8hpl5yislwxf7.avif",
     "link": "https://s.shopee.com.br/808G0K9GFc",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/808G0K9GFc",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30508908",
@@ -829,7 +1081,11 @@
     "badge": null,
     "imagem": "https://down-bs-br.img.susercontent.com/br-11134207-7r98o-lwu59lsizeky64.avif",
     "link": "https://s.shopee.com.br/3fzGqBq3vM",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/3fzGqBq3vM",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30508705",
@@ -842,7 +1098,11 @@
     "badge": null,
     "imagem": "https://down-bs-br.img.susercontent.com/sg-11134201-822za-mhw00qwjmewxd7.avif",
     "link": "https://s.shopee.com.br/10yVeJFqlp",
-    "esgotado": true
+    "esgotado": true,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/10yVeJFqlp",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30477123",
@@ -855,7 +1115,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/cn-11134207-820l4-mijmw6fv0q9w96.avif",
     "link": "https://s.shopee.com.br/6VJRKM7NCw",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/6VJRKM7NCw",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30470882",
@@ -868,7 +1132,11 @@
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/br-11134207-7r98o-lzw43k3haecl96",
     "link": "https://s.shopee.com.br/60NAdD6fp1",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/60NAdD6fp1",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315473",
@@ -881,7 +1149,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/sg-11134201-7rat5-maycrzwlk7sm1b.avif",
     "link": "https://s.shopee.com.br/8fNvo4AvtQ",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/8fNvo4AvtQ",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315505",
@@ -894,7 +1166,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-7r98o-m7uwbc028soyc1.avif",
     "link": "https://s.shopee.com.br/4qBDEzm3az",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/4qBDEzm3az",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315511",
@@ -907,7 +1183,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-81ztc-mjkudppvrnr769.avif",
     "link": "https://s.shopee.com.br/5Ao3daPbbb",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/5Ao3daPbbb",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315526",
@@ -920,7 +1200,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-81z1k-miev5b3lnt3aa9.avif",
     "link": "https://s.shopee.com.br/1BHusEER2V",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/1BHusEER2V",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315490",
@@ -933,7 +1217,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/sg-11134201-822za-mhw00qwjmewxd7.avif",
     "link": "https://s.shopee.com.br/8fNvnzd4il",
-    "esgotado": true
+    "esgotado": true,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/8fNvnzd4il",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315518",
@@ -946,7 +1234,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-81z1k-meq6iekk0cn675.avif",
     "link": "https://s.shopee.com.br/AUpZzLFAxZ",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/AUpZzLFAxZ",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315485",
@@ -959,7 +1251,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/sg-11134201-7rd4r-lu5esjrs5ib9b0.avif",
     "link": "https://s.shopee.com.br/8fNvnxrUlj",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/8fNvnxrUlj",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315519",
@@ -972,7 +1268,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/sg-11134201-7ravg-mb35ub94al7t5a.avif",
     "link": "https://s.shopee.com.br/4LEwdz8G2M",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/4LEwdz8G2M",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315477",
@@ -985,7 +1285,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-81z1k-miey7pwrlds219.avif",
     "link": "https://s.shopee.com.br/4qBDEtg5si",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/4qBDEtg5si",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315482",
@@ -998,7 +1302,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-7r98o-mdfwe3r7lz21e7.avif",
     "link": "https://s.shopee.com.br/1LbL4SSsme",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/1LbL4SSsme",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315512",
@@ -1011,7 +1319,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/72075b12d30295deb95075ba5b2448f2.avif",
     "link": "https://s.shopee.com.br/20r1rZkuMt",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/20r1rZkuMt",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315503",
@@ -1024,7 +1336,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/sg-11134201-81ztt-miq3opj3isjq30.avif",
     "link": "https://s.shopee.com.br/2BAS3o89ch",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/2BAS3o89ch",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315515",
@@ -1037,7 +1353,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-7r98o-mbbt58ouwcr331.avif",
     "link": "https://s.shopee.com.br/1VulGZ2ITR",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/1VulGZ2ITR",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315489",
@@ -1050,7 +1370,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/sg-11134201-822yp-mi1ld06gb28371.avif",
     "link": "https://s.shopee.com.br/5q3kQVv0Km",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/5q3kQVv0Km",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315476",
@@ -1063,7 +1387,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-7r98o-lu6th0uifrz9f6.avif",
     "link": "https://s.shopee.com.br/5L7TpZWhrb",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/5L7TpZWhrb",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30444775",
@@ -1076,7 +1404,11 @@
     "badge": null,
     "imagem": "https://down-cvs-br.img.susercontent.com/br-11134207-7r98o-m2weqqysg6ad08.avif",
     "link": "https://s.shopee.com.br/2qQ8J0mBvO",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/2qQ8J0mBvO",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30444204",
@@ -1089,7 +1421,11 @@
     "badge": null,
     "imagem": "https://down-cvs-br.img.susercontent.com/sg-11134201-824jj-mfnw1dbb9slo05.avif",
     "link": "https://s.shopee.com.br/1BHuJJD1bU",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/1BHuJJD1bU",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30422115",
@@ -1102,7 +1438,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/sg-11134201-824j3-mf91f68k1n9q0a.avif",
     "link": "https://s.shopee.com.br/900l7R8lYi",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/900l7R8lYi",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30421979",
@@ -1115,7 +1455,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-81z1k-mgqyauzfcc8wdf.avif",
     "link": "https://s.shopee.com.br/gLdC3AtgW",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/gLdC3AtgW",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30421661",
@@ -1128,7 +1472,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-7r98o-mddf4cp576rlde.avif",
     "link": "https://s.shopee.com.br/7VBxKRKXGk",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/7VBxKRKXGk",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30405616",
@@ -1141,7 +1489,11 @@
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/br-11134207-7r98o-ltwjwwwq5uudff",
     "link": "https://s.shopee.com.br/AKW8KyEXGG",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/AKW8KyEXGG",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30405577",
@@ -1154,7 +1506,11 @@
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/br-11134207-81z1k-mhmmzlomujgh97",
     "link": "https://s.shopee.com.br/40c4nGMf9I",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/40c4nGMf9I",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315521",
@@ -1167,7 +1523,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-7r98o-lna4gd02z1lb40.avif",
     "link": "https://s.shopee.com.br/4frjhDIDSG",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/4frjhDIDSG",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315524",
@@ -1180,7 +1540,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/f993532596490b23e33d1333ec5143a9.avif",
     "link": "https://s.shopee.com.br/5Ao0I8GJRP",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/5Ao0I8GJRP",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315474",
@@ -1193,7 +1557,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/sg-11134201-7renx-m8c8ne7qdez9a8.avif",
     "link": "https://s.shopee.com.br/2LTouvR6B3",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/2LTouvR6B3",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315478",
@@ -1206,7 +1574,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-7r98o-lu9x5uvs3es4f4.avif",
     "link": "https://s.shopee.com.br/8ARbre4tLF",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/8ARbre4tLF",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315480",
@@ -1219,7 +1591,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-81z1k-mg6jrghw8s1sbe.avif",
     "link": "https://s.shopee.com.br/8V4SGG3cfL",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/8V4SGG3cfL",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315481",
@@ -1232,7 +1608,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/sg-11134201-7rd4q-lvkgz6kjwgt9b0.avif",
     "link": "https://s.shopee.com.br/8fNsSZ2zKO",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/8fNsSZ2zKO",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315483",
@@ -1245,7 +1625,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/sg-11134201-7rfew-m9fmbg9x5avtfc.avif",
     "link": "https://s.shopee.com.br/900irB1ieU",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/900irB1ieU",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315484",
@@ -1258,7 +1642,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/sg-11134201-7rccc-lt6unadbwu8c79.avif",
     "link": "https://s.shopee.com.br/9AK93U15JX",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/9AK93U15JX",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315488",
@@ -1271,7 +1659,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/sg-11134201-22100-ixu9jaucg4iv2e.avif",
     "link": "https://s.shopee.com.br/9pZpqhyXxj",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/9pZpqhyXxj",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315492",
@@ -1284,7 +1676,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/1e0f3e9d6a46f8dfa23002f81a1fd8be.avif",
     "link": "https://s.shopee.com.br/AUpWdvw0bv",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/AUpWdvw0bv",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315495",
@@ -1297,7 +1693,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/sg-11134201-7rd56-luqb05rdtsx1a9.avif",
     "link": "https://s.shopee.com.br/5fkGt3EPQ2",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/5fkGt3EPQ2",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315498",
@@ -1310,7 +1710,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/b7a37b977060d524a022dbf6aa32a1dc.avif",
     "link": "https://s.shopee.com.br/6AgXTyCVPB",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/6AgXTyCVPB",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315500",
@@ -1323,7 +1727,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-81ztc-mivl7lqhrjepb3.avif",
     "link": "https://s.shopee.com.br/6VJNsaBEjH",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/6VJNsaBEjH",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315504",
@@ -1336,7 +1744,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/sg-11134201-7qvfp-lg6n2v2jtyt08d.avif",
     "link": "https://s.shopee.com.br/7AZ4fo8hNT",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/7AZ4fo8hNT",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315506",
@@ -1349,7 +1761,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-81z1k-mgco2t9qhog0e2.avif",
     "link": "https://s.shopee.com.br/7VBv4Q7QhZ",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/7VBv4Q7QhZ",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315507",
@@ -1362,7 +1778,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/9454f18bf791b1845c7d6ffab7d4a4a9.avif",
     "link": "https://s.shopee.com.br/7fVLGj6nMc",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/7fVLGj6nMc",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315508",
@@ -1375,7 +1795,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-7r98o-mbo8zhosr0ih2d.avif",
     "link": "https://s.shopee.com.br/7polT26A1f",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/7polT26A1f",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315509",
@@ -1388,7 +1812,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/30f85632164b30193d50a96187dd2a76.avif",
     "link": "https://s.shopee.com.br/2g6fJXPpVg",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/2g6fJXPpVg",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315514",
@@ -1401,7 +1829,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-81ztc-mjqhylsr7f9e14.avif",
     "link": "https://s.shopee.com.br/3VfmJ4Meov",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/3VfmJ4Meov",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30315517",
@@ -1414,7 +1846,11 @@
     "badge": null,
     "imagem": "https://down-br.img.susercontent.com/br-11134207-7r98o-mcw4si1j7gn557.avif",
     "link": "https://s.shopee.com.br/40c2tzKko4",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/40c2tzKko4",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30298628",
@@ -1427,7 +1863,11 @@
     "badge": null,
     "imagem": "https://down-aka-br.img.susercontent.com/sg-11134201-82250-mhthyy5suadi16.avif",
     "link": "https://s.shopee.com.br/8ARbQx4fQo",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/8ARbQx4fQo",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30298677",
@@ -1440,7 +1880,11 @@
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/br-11134207-81z1k-mfw5ybc6slxhfa",
     "link": "https://s.shopee.com.br/3VflsUAOR6",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/3VflsUAOR6",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30298505",
@@ -1453,7 +1897,11 @@
     "badge": null,
     "imagem": "https://down-aka-br.img.susercontent.com/sg-11134201-8260a-mlz2xqup8q9w1b.avif",
     "link": "https://s.shopee.com.br/AKW60YWVn7",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/AKW60YWVn7",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   },
   {
     "id": "30298558",
@@ -1466,6 +1914,10 @@
     "badge": null,
     "imagem": "https://cf.shopee.sg/file/br-11134207-7r98o-mc22og6poihzc7",
     "link": "https://s.shopee.com.br/4LEsrjAVNZ",
-    "esgotado": false
+    "esgotado": false,
+    "loja": "shopee",
+    "moeda": "BRL",
+    "fonte_url": "https://s.shopee.com.br/4LEsrjAVNZ",
+    "verificado_em": "2026-11-28T00:43:24.838075+00:00"
   }
 ]
