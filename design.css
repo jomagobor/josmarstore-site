@@ -396,3 +396,20 @@ html { scroll-behavior: smooth; }
 }
 .market-badge.loja-mercadolivre { background: var(--brand-gold); color: var(--color-gold-ink); }
 .market-badge.loja-amazon { background: var(--color-mint); color: #08131f; }
+
+/* Camada final: confiança com ícones vetoriais e alegria controlada */
+.por-que { border-top: 1px solid var(--color-gold-edge); }
+.por-que-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+.pq-card {
+  padding: 22px; border-radius: 12px;
+  background: color-mix(in oklab, var(--ink-surface-2) 70%, transparent);
+  border: 1px solid var(--color-gold-edge);
+}
+.pq-card svg { width: 34px; height: 34px; fill: none; stroke: var(--brand-gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pq-card h3 { margin: 14px 0 8px; font-family: Fraunces, serif; font-size: 1.2rem; }
+.pq-card p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--color-ink-2); }
+@media (max-width: 48rem) { .por-que-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: no-preference) {
+  .card-save { animation: save-pop var(--motion-enter, 250ms) ease-out both; }
+  @keyframes save-pop { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}
