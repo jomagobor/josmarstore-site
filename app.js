@@ -249,7 +249,7 @@ async function aplicarPrecosAoVivo() {
     const agora = new Date();
     ultimaConsulta = Date.now();
     if (el) {
-      el.textContent = `Loja sincronizada · ${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })} · ${produtos.length} ofertas`;
+      el.textContent = agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
       el.dateTime = agora.toISOString();
       const provaOfertas = document.getElementById('prova-ofertas');
       if (provaOfertas) provaOfertas.textContent = String(produtos.length);
@@ -527,7 +527,7 @@ function renderCats() {
   const catDefs = CATEGORIAS.filter(c => c.id === 'all' || counts[c.id] > 0);
   if (els.catsBar) {
     els.catsBar.innerHTML = catDefs.map(c =>
-      `<button class="chip ${c.id === currentCat ? 'active' : ''}" role="tab" aria-selected="${c.id === currentCat ? 'true' : 'false'}" data-cat="${c.id}" type="button">${c.label}<span class="chip-count" style="font-weight:500;margin-left:4px">${counts[c.id]}</span></button>`
+      `<button class="chip ${c.id === currentCat ? 'active' : ''}" role="tab" aria-selected="${c.id === currentCat ? 'true' : 'false'}" data-cat="${c.id}" type="button">${c.id === 'all' ? '' : `<span class="chip-num">${String(CATEGORIAS.indexOf(c)).padStart(2, '0')}</span>`}${c.label}<span class="chip-count">${counts[c.id]}</span></button>`
     ).join('');
     els.catsBar.querySelectorAll('.chip').forEach(btn => {
       btn.addEventListener('click', () => {

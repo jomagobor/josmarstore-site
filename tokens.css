@@ -104,3 +104,11 @@
   --motion-enter: 250ms;
   --motion-exit: 150ms;
 }
+
+/* Refresh dez/2026 — acentos alegres com papéis semânticos */
+:root {
+  --color-mint: #7fd1a6;   /* economia / sucesso */
+  --color-sky: #7db8e8;    /* loja parceira / procedência */
+  --color-coral: #e98269;  /* energia do hero */
+  --motion-magnetic: 250ms;
+}
