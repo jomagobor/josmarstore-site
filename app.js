@@ -302,7 +302,7 @@ function renderCard(p, i = 0, criterio = null) {
   const btn = `<button class="compare-btn" type="button" data-id="${id}" aria-pressed="${comparados.has(String(p.id)) ? 'true' : 'false'}">${comparados.has(String(p.id)) ? 'Remover' : 'Comparar'}</button>`;
   return `<article class="card-wrap" data-id="${id}">
     <a class="card fadeup" data-id="${id}" href="${escapeAttr(p.link)}" rel="noopener sponsored nofollow" target="_blank">
-      <div class="card-img">${criterio ? `<span class="curadoria-badge">${escapeHTML(criterio)}</span>` : ''}<span class="market-badge loja-${escapeAttr(String(p.loja || 'shopee'))}">${escapeHTML(String(p.loja || 'shopee').toUpperCase())}</span>${discBlock}<img src="${escapeAttr(p.imagem)}" alt="${escapeAttr(p.nome)}" ${i === 0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} onerror="this.onerror=null;this.src='placeholder.svg'" /></div>
+      <div class="card-img">${criterio ? `<span class="curadoria-badge">${escapeHTML(criterio)}</span>` : ''}<span class="market-badge loja-${escapeAttr(String(p.loja || 'shopee'))}">${escapeHTML(String(p.loja || 'shopee').toUpperCase())}</span>${discBlock}${p.vendidos ? `<span class="sold-on-image">${escapeHTML(String(p.vendidos).replace('Vendido(s)', 'vendidos'))}</span>` : ''}<img src="${escapeAttr(p.imagem)}" alt="${escapeAttr(p.nome)}" ${i === 0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} onerror="this.onerror=null;this.src='placeholder.svg'" /></div>
       <div class="card-body">
         <h3 class="card-title">${escapeHTML(p.nome)}</h3>
         <div class="card-meta">${sold}<span>Shopee</span></div>
