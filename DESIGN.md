@@ -22,13 +22,18 @@ colors:
   gold: "#c2a66b"            # PAPEL ÚNICO: CTA primário e item ativo
   gold-hover: "#d8bd84"
   gold-ink: "#0b1b2b"        # texto sobre ouro/laranja — 4,72:1
-  rare-accent: "#b5523a"     # USAR UMA VEZ: selo "preço conferido"
+  rare-accent: "#b5523a"     # selo "preço conferido"
   on-rare: "#ffffff"         # 4,96:1 sobre rare-accent
+  mint: "#7fd1a6"            # economia / sucesso
+  sky: "#7db8e8"             # loja parceira / procedência
+  coral: "#e98269"           # energia do hero
   shopee: "#f34600"          # preço final somente
   success: "#7fd1a6"         # "Economize"
 ```
 
-Regras: ouro nunca em texto corrido, nunca com glow. Laranja só em preço e CTA. Terracota aparece **uma vez por página**.
+Regras: ouro nunca em texto corrido, nunca com glow. Laranja só em preço e CTA. Terracota no selo de tempo; mint em economia; sky em selo de loja; coral no gradiente do hero. Nenhuma cor é decoração — todas têm papel.
+
+**Refresh dez/2026:** topbar de uma linha, hero assimétrico com fita dourado/coral/mint, título "Ofertas boas. Preço real.", CTA magnético (brilho deslizante + seta 5px), chips numerados 01–07, selo de loja por marketplace, bloco "Por que a JosmarStore" com ícones vetoriais.
 
 ## Typography
 
@@ -76,7 +81,7 @@ Português do Brasil, direto, sem exagero. Aviso de comissão perto do link: "Pu
 - `curadoria-badge`: só nas 12 escolhas; critério objetivo declarado.
 - `porque`: `<details>` nativo com dados reais da API.
 - `shelf-num`: índice editorial 01–07; primeira dobra é capa.
-- `rare-accent`: selo único de "preço conferido".
+- `rare-accent`: selo de "preço conferido"; `market-badge`: procedência da loja; `pq-card`: confiança com ícone vetorial.
 
 ## Do's and Don'ts
 
@@ -86,4 +91,4 @@ Português do Brasil, direto, sem exagero. Aviso de comissão perto do link: "Pu
 
 ## Referências
 
-Especificação: https://raw.githubusercontent.com/google-labs-code/design.md/main/docs/spec.md · Apple HIG: https://developer.apple.com/design/human-interface-guidelines/foundations · Material 3: https://m3.material.io/ · Pesquisa aplicada: `../ARSENAL/pesquisa_design/RELATORIO_CONSOLIDADO.md`
+Especificação: https://raw.githubusercontent.com/google-labs-code/design.md/main/docs/spec.md · Apple HIG: https://developer.apple.com/design/human-interface-guidelines/foundations · Material 3: https://m3.material.io/ · Pesquisa aplicada: `../ARSENAL/pesquisa_design/RELATORIO_CONSOLIDADO.md`, `07-plano-refresh.md`
